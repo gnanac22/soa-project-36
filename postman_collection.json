@@ -1,0 +1,169 @@
+{
+  "info": {
+    "name": "MediCare Health Alliances API",
+    "description": "Healthcare Scheduling & Outpatient Billing Orchestration Microservices Platform (PS036)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Authentication",
+      "item": [
+        {
+          "name": "Register Patient",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"patient_alice\",\n  \"password\": \"SecurePass123!\",\n  \"fullName\": \"Alice Smith\",\n  \"email\": \"alice@medicare.com\",\n  \"role\": \"PATIENT\"\n}"
+            },
+            "url": "http://localhost:8080/auth/register"
+          }
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"patient_alice\",\n  \"password\": \"SecurePass123!\"\n}"
+            },
+            "url": "http://localhost:8080/auth/login"
+          }
+        },
+        {
+          "name": "Validate Token",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{jwt_token}}"}],
+            "url": "http://localhost:8080/auth/validate"
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Doctor Service",
+      "item": [
+        {
+          "name": "Create Doctor Profile",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "Authorization", "value": "Bearer {{jwt_token}}"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Dr. Sarah Palmer\",\n  \"specialization\": \"Cardiology\",\n  \"department\": \"Cardiovascular Medicine\",\n  \"facilityId\": \"FAC-001\",\n  \"facilityName\": \"Central Medical Center\",\n  \"email\": \"sarah@medicare.com\",\n  \"phone\": \"+1-800-555-0101\",\n  \"consultationFee\": 150.00\n}"
+            },
+            "url": "http://localhost:8080/doctors"
+          }
+        },
+        {
+          "name": "List Doctors",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{jwt_token}}"}],
+            "url": "http://localhost:8080/doctors?specialization=Cardiology"
+          }
+        },
+        {
+          "name": "Add Doctor Availability Time Slot",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "Authorization", "value": "Bearer {{jwt_token}}"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"facilityId\": \"FAC-001\",\n  \"facilityName\": \"Central Medical Center\",\n  \"slotDate\": \"2026-11-20\",\n  \"startTime\": \"09:00\",\n  \"endTime\": \"09:30\"\n}"
+            },
+            "url": "http://localhost:8080/doctors/1/slots"
+          }
+        },
+        {
+          "name": "Get Doctor Available Slots",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{jwt_token}}"}],
+            "url": "http://localhost:8080/doctors/1/slots?status=AVAILABLE"
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Appointment Service",
+      "item": [
+        {
+          "name": "Book Appointment (Inter-service -> Doctor)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "Authorization", "value": "Bearer {{jwt_token}}"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"patientId\": 1,\n  \"patientName\": \"Alice Smith\",\n  \"patientEmail\": \"alice@medicare.com\",\n  \"doctorId\": 1,\n  \"slotId\": 1,\n  \"appointmentDate\": \"2026-11-20\",\n  \"startTime\": \"09:00\",\n  \"endTime\": \"09:30\",\n  \"reasonForVisit\": \"Cardiac checkup\"\n}"
+            },
+            "url": "http://localhost:8080/appointments"
+          }
+        },
+        {
+          "name": "List Appointments",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{jwt_token}}"}],
+            "url": "http://localhost:8080/appointments?patientId=1"
+          }
+        },
+        {
+          "name": "Complete Appointment (Triggers Billing Service)",
+          "request": {
+            "method": "PUT",
+            "header": [{"key": "Authorization", "value": "Bearer {{jwt_token}}"}],
+            "url": "http://localhost:8080/appointments/1/complete"
+          }
+        },
+        {
+          "name": "Cancel Appointment (Releases Doctor Slot)",
+          "request": {
+            "method": "PUT",
+            "header": [{"key": "Authorization", "value": "Bearer {{jwt_token}}"}],
+            "url": "http://localhost:8080/appointments/1/cancel"
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Billing Service",
+      "item": [
+        {
+          "name": "Get Consultation Invoice",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{jwt_token}}"}],
+            "url": "http://localhost:8080/billing/invoices/1"
+          }
+        },
+        {
+          "name": "Pay Invoice",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "Authorization", "value": "Bearer {{jwt_token}}"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"paymentMethod\": \"CREDIT_CARD\",\n  \"transactionReference\": \"TXN-CARD-9912\"\n}"
+            },
+            "url": "http://localhost:8080/billing/invoices/1/pay"
+          }
+        }
+      ]
+    }
+  ]
+}
