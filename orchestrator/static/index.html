@@ -891,24 +891,29 @@
             </div>
         </section>
 
-        <!-- Master Tabs Header -->
-        <nav class="tabs-header">
-            <button class="tab-btn active" onclick="switchTab('tab-vitals')">
-                <span>🌟</span> Executive Overview & Services
-            </button>
-            <button class="tab-btn" onclick="switchTab('tab-admin')" id="navTabAdmin">
+        <!-- Role Access Privilege Dynamic Banner -->
+        <div id="roleAccessBanner" class="glass-card" style="margin-bottom: 24px; padding: 16px 20px; transition: var(--transition);">
+            <!-- Populated dynamically by applyRoleDashboardFilters(role) -->
+        </div>
+
+        <!-- Master Tabs Header (Strict Role-Filtered) -->
+        <nav class="tabs-header" id="masterTabsNav">
+            <button class="tab-btn active" id="tabBtnAdmin" data-target="tab-admin" onclick="switchTab('tab-admin')">
                 <span>👑</span> Admin Command Center
             </button>
-            <button class="tab-btn" onclick="switchTab('tab-doctor')">
+            <button class="tab-btn" id="tabBtnVitals" data-target="tab-vitals" onclick="switchTab('tab-vitals')">
+                <span>🌟</span> Executive Overview & Services
+            </button>
+            <button class="tab-btn" id="tabBtnDoctor" data-target="tab-doctor" onclick="switchTab('tab-doctor')">
                 <span>🩺</span> Doctor Scheduling & Timetable
             </button>
-            <button class="tab-btn" onclick="switchTab('tab-patient')">
+            <button class="tab-btn" id="tabBtnPatient" data-target="tab-patient" onclick="switchTab('tab-patient')">
                 <span>👤</span> Patient Booking Studio
             </button>
-            <button class="tab-btn" onclick="switchTab('tab-billing')">
+            <button class="tab-btn" id="tabBtnBilling" data-target="tab-billing" onclick="switchTab('tab-billing')">
                 <span>💳</span> Outpatient Billing & Invoices
             </button>
-            <button class="tab-btn" onclick="switchTab('tab-terminal')">
+            <button class="tab-btn" id="tabBtnTerminal" data-target="tab-terminal" onclick="switchTab('tab-terminal')">
                 <span>⚡</span> Live Activity Terminal
             </button>
         </nav>
@@ -1193,6 +1198,31 @@
                     <div id="doctorScheduleList" style="display: flex; flex-direction: column; gap: 10px; max-height: 380px; overflow-y: auto;">
                         <p style="color: var(--text-muted); font-size: 13px;">Select a physician to view their slot allocations.</p>
                     </div>
+                </div>
+            </div>
+
+            <!-- Doctor's Patient Consultation Queue Table -->
+            <div class="glass-card" style="margin-top: 24px;">
+                <h3 style="font-size: 16px; font-weight: 700; color: #0f172a; margin-bottom: 16px;">
+                    🩺 Assigned Patient Consultation Queue (Dr. Gregory House)
+                </h3>
+                <div class="table-responsive">
+                    <table class="luxury-table" id="doctorConsultationsTable">
+                        <thead>
+                            <tr>
+                                <th>Booking ID</th>
+                                <th>Patient Name</th>
+                                <th>Reason for Visit</th>
+                                <th>Facility</th>
+                                <th>Date & Window</th>
+                                <th>Clinical Status</th>
+                                <th>Clinical Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td colspan="7" style="text-align: center; color: var(--text-muted);">No patients in queue today.</td></tr>
+                        </tbody>
+                    </table>
                 </div>
             </div>
         </section>
@@ -1559,6 +1589,7 @@ Ready for inbound patient, doctor, and administrative traffic...
                 termLog("Authenticated as Patient: Alice Smith.", "AUTH");
             }
 
+            applyRoleDashboardFilters(role);
             refreshAll();
         }
 
@@ -1572,16 +1603,17 @@ Ready for inbound patient, doctor, and administrative traffic...
             badge.className = `badge ${role}`;
             badge.innerText = badgeText;
 
-            // Admin tab styling
-            const adminTab = document.getElementById("navTabAdmin");
-            if (role === "ADMIN") {
-                adminTab.style.borderColor = "var(--accent-gold)";
-            } else {
-                adminTab.style.borderColor = "var(--border-glass)";
+            const adminTab = document.getElementById("tabBtnAdmin");
+            if (adminTab) {
+                if (role === "ADMIN") {
+                    adminTab.style.borderColor = "var(--accent-gold)";
+                } else {
+                    adminTab.style.borderColor = "var(--border-glass)";
+                }
             }
         }
 
-        // Tab Switching
+        // Tab Switching (Safe programmatic & event switching)
         function switchTab(tabId) {
             document.querySelectorAll(".tab-content").forEach(el => el.style.display = "none");
             document.querySelectorAll(".tab-btn").forEach(el => el.classList.remove("active"));
@@ -1589,7 +1621,115 @@ Ready for inbound patient, doctor, and administrative traffic...
             const targetTab = document.getElementById(tabId);
             if (targetTab) targetTab.style.display = "block";
 
-            event.currentTarget.classList.add("active");
+            const targetBtn = document.querySelector(`.tab-btn[data-target="${tabId}"]`);
+            if (targetBtn) targetBtn.classList.add("active");
+        }
+
+        // Strict Role-Based Dashboard Segmentation Engine
+        function applyRoleDashboardFilters(role) {
+            const banner = document.getElementById("roleAccessBanner");
+            const btnAdmin = document.getElementById("tabBtnAdmin");
+            const btnVitals = document.getElementById("tabBtnVitals");
+            const btnDoctor = document.getElementById("tabBtnDoctor");
+            const btnPatient = document.getElementById("tabBtnPatient");
+            const btnBilling = document.getElementById("tabBtnBilling");
+            const btnTerminal = document.getElementById("tabBtnTerminal");
+
+            if (role === "ADMIN") {
+                // Admin: Full Platform Authority
+                btnAdmin.style.display = "inline-flex";
+                btnVitals.style.display = "inline-flex";
+                btnDoctor.style.display = "inline-flex";
+                btnPatient.style.display = "inline-flex";
+                btnBilling.style.display = "inline-flex";
+                btnTerminal.style.display = "inline-flex";
+
+                btnAdmin.innerHTML = `<span>👑</span> Admin Command Center`;
+                btnDoctor.innerHTML = `<span>🩺</span> Master Doctor Timetable`;
+                btnPatient.innerHTML = `<span>👤</span> Master Appointments Ledger`;
+                btnBilling.innerHTML = `<span>💳</span> Master Billing Ledger`;
+
+                banner.style.background = "#fffdf5";
+                banner.style.borderColor = "#fde68a";
+                banner.innerHTML = `
+                    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+                        <div style="display: flex; align-items: center; gap: 14px;">
+                            <span style="font-size: 32px;">👑</span>
+                            <div>
+                                <h4 style="color: #b45309; font-size: 15px; font-weight: 800; margin-bottom: 2px;">
+                                    👑 ADMINISTRATOR DASHBOARD — Full Platform Authority
+                                </h4>
+                                <p style="color: #64748b; font-size: 13px; margin: 0;">
+                                    <strong>Exclusive Governance Privileges:</strong> You have platform-wide access to register physicians, adjust consultation fees (₹ INR), inspect global hospital appointments, audit billing ledgers, and manage Eureka discovery.
+                                </p>
+                            </div>
+                        </div>
+                        <span class="badge ADMIN" style="font-size: 11.5px; padding: 6px 14px;">FULL WRITE & AUDIT PRIVILEGES</span>
+                    </div>
+                `;
+                switchTab("tab-admin");
+            } else if (role === "DOCTOR") {
+                // Doctor: Clinical workspace only (Hide Admin and Patient Booking)
+                btnAdmin.style.display = "none";
+                btnPatient.style.display = "none";
+                btnBilling.style.display = "none";
+                btnDoctor.style.display = "inline-flex";
+                btnVitals.style.display = "inline-flex";
+                btnTerminal.style.display = "inline-flex";
+
+                btnDoctor.innerHTML = `<span>🩺</span> Clinical Care & Consultations`;
+
+                banner.style.background = "#f0f9ff";
+                banner.style.borderColor = "#bae6fd";
+                banner.innerHTML = `
+                    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+                        <div style="display: flex; align-items: center; gap: 14px;">
+                            <span style="font-size: 32px;">🩺</span>
+                            <div>
+                                <h4 style="color: #0369a1; font-size: 15px; font-weight: 800; margin-bottom: 2px;">
+                                    🩺 ATTENDING PHYSICIAN DASHBOARD — Dr. Gregory House (Diagnostic Medicine)
+                                </h4>
+                                <p style="color: #64748b; font-size: 13px; margin: 0;">
+                                    <strong>Clinical Care Workspace:</strong> View your assigned outpatient consultation queue, complete patient consultations to trigger automated billing, and publish your clinic availability time-slots.
+                                </p>
+                            </div>
+                        </div>
+                        <span class="badge DOCTOR" style="font-size: 11.5px; padding: 6px 14px;">DOCTOR CLINICAL SCOPE</span>
+                    </div>
+                `;
+                switchTab("tab-doctor");
+            } else {
+                // Patient: Booking & Personal Billing only (Hide Admin, Doctor Scheduling, and Terminal)
+                btnAdmin.style.display = "none";
+                btnDoctor.style.display = "none";
+                btnTerminal.style.display = "none";
+                btnPatient.style.display = "inline-flex";
+                btnBilling.style.display = "inline-flex";
+                btnVitals.style.display = "inline-flex";
+
+                btnPatient.innerHTML = `<span>👤</span> Patient Booking Studio`;
+                btnBilling.innerHTML = `<span>💳</span> My Invoices & Bills (₹)`;
+
+                banner.style.background = "#ecfdf5";
+                banner.style.borderColor = "#a7f3d0";
+                banner.innerHTML = `
+                    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+                        <div style="display: flex; align-items: center; gap: 14px;">
+                            <span style="font-size: 32px;">👤</span>
+                            <div>
+                                <h4 style="color: #047857; font-size: 15px; font-weight: 800; margin-bottom: 2px;">
+                                    👤 PATIENT DASHBOARD — Alice Smith (Outpatient Portal)
+                                </h4>
+                                <p style="color: #64748b; font-size: 13px; margin: 0;">
+                                    <strong>Patient Self-Service:</strong> Browse available hospital specialists with consultation fees in Indian Rupees (₹ INR), lock appointment slots, view your bookings, and settle invoices via UPI, Ayushman Bharat, or Cards.
+                                </p>
+                            </div>
+                        </div>
+                        <span class="badge PATIENT" style="font-size: 11.5px; padding: 6px 14px;">PATIENT SELF-SERVICE</span>
+                    </div>
+                `;
+                switchTab("tab-patient");
+            }
         }
 
         // Load Eureka Instances
@@ -1655,6 +1795,13 @@ Ready for inbound patient, doctor, and administrative traffic...
                 slotDocSelect.innerHTML = doctors.map(d => `
                     <option value="${d.id}">${d.name} (${d.specialization} — ₹${parseFloat(d.consultationFee).toFixed(2)})</option>
                 `).join("");
+
+                if (currentRole === "DOCTOR") {
+                    const houseDoc = doctors.find(d => d.name.toLowerCase().includes("house"));
+                    if (houseDoc) {
+                        slotDocSelect.value = houseDoc.id;
+                    }
+                }
 
                 // Load Available Slots for Patient Booking
                 loadAvailableBookingSlots();
@@ -1725,42 +1872,106 @@ Ready for inbound patient, doctor, and administrative traffic...
             container.innerHTML = html;
         }
 
-        // Load Appointments
+        // Load Appointments (Role Filtered & Segregated)
         async function loadAppointments() {
             const res = await api("/appointments");
             const tbody = document.querySelector("#appointmentsTable tbody");
+            const docTbody = document.querySelector("#doctorConsultationsTable tbody");
+
             if (res.status === 200 && Array.isArray(res.data)) {
                 appointments = res.data;
                 document.getElementById("statApptCount").innerText = `${appointments.length}`;
 
-                if (appointments.length > 0) {
-                    tbody.innerHTML = appointments.map(a => `
-                        <tr>
-                            <td><code>#APT-${a.id}</code></td>
-                            <td><strong>${a.patientName}</strong></td>
-                            <td>${a.doctorName}</td>
-                            <td>${a.facilityName || a.facilityId}</td>
-                            <td>${a.appointmentDate} <span style="color: var(--text-muted);">(${a.startTime} - ${a.endTime})</span></td>
-                            <td><span class="badge ${a.status}">${a.status}</span></td>
-                            <td>
-                                ${a.status === 'CONFIRMED' ? `
-                                    <button onclick="completeAppointment(${a.id})" class="btn btn-success" style="padding: 6px 12px; font-size: 11px;">
-                                        Complete & Bill
-                                    </button>
-                                    <button onclick="cancelAppointment(${a.id})" class="btn btn-danger" style="padding: 6px 12px; font-size: 11px; margin-left: 6px;">
-                                        Cancel & Release Slot
-                                    </button>
-                                ` : (a.invoiceId ? `<span class="badge PAID">Invoice #${a.invoiceId}</span>` : '-')}
-                            </td>
-                        </tr>
-                    `).join("");
-                } else {
-                    tbody.innerHTML = `<tr><td colspan="7" style="text-align: center; color: var(--text-muted);">No active bookings recorded. Book a consultation above!</td></tr>`;
+                // 1. Populate Doctor's Assigned Queue (#doctorConsultationsTable)
+                if (docTbody) {
+                    const docAppts = appointments.filter(a => 
+                        (a.doctorName && a.doctorName.toLowerCase().includes("house")) || 
+                        (currentRole === "DOCTOR")
+                    );
+                    if (docAppts.length > 0) {
+                        docTbody.innerHTML = docAppts.map(a => `
+                            <tr>
+                                <td><code>#APT-${a.id}</code></td>
+                                <td><strong>${a.patientName}</strong></td>
+                                <td>${a.reasonForVisit || 'Cardiovascular Consultation'}</td>
+                                <td>${a.facilityName || a.facilityId}</td>
+                                <td>${a.appointmentDate} <span style="color: var(--text-muted);">(${a.startTime} - ${a.endTime})</span></td>
+                                <td><span class="badge ${a.status}">${a.status}</span></td>
+                                <td>
+                                    ${a.status === 'CONFIRMED' ? `
+                                        <button onclick="completeAppointment(${a.id})" class="btn btn-success" style="padding: 6px 12px; font-size: 11px;">
+                                            🩺 Complete Consultation & Bill
+                                        </button>
+                                    ` : (a.invoiceId ? `<span class="badge PAID">Billed (INV #${a.invoiceId} ₹)</span>` : `<span class="badge ${a.status}">${a.status}</span>`)}
+                                </td>
+                            </tr>
+                        `).join("");
+                    } else {
+                        docTbody.innerHTML = `<tr><td colspan="7" style="text-align: center; color: var(--text-muted);">No patients currently in consultation queue for Dr. Gregory House.</td></tr>`;
+                    }
+                }
+
+                // 2. Populate Appointments Table (#appointmentsTable) based on Role
+                if (tbody) {
+                    let displayAppts = appointments;
+                    if (currentRole === "PATIENT") {
+                        // Patients only see their own appointments
+                        displayAppts = appointments.filter(a => 
+                            (a.patientName && a.patientName.toLowerCase().includes("alice")) ||
+                            (a.patientId == currentUserId)
+                        );
+                    }
+
+                    if (displayAppts.length > 0) {
+                        tbody.innerHTML = displayAppts.map(a => `
+                            <tr>
+                                <td><code>#APT-${a.id}</code></td>
+                                <td><strong>${a.patientName}</strong></td>
+                                <td>${a.doctorName}</td>
+                                <td>${a.facilityName || a.facilityId}</td>
+                                <td>${a.appointmentDate} <span style="color: var(--text-muted);">(${a.startTime} - ${a.endTime})</span></td>
+                                <td><span class="badge ${a.status}">${a.status}</span></td>
+                                <td>
+                                    ${a.status === 'CONFIRMED' ? (
+                                        currentRole === 'PATIENT' ? `
+                                            <button onclick="cancelAppointment(${a.id})" class="btn btn-danger" style="padding: 6px 12px; font-size: 11px;">
+                                                ❌ Cancel & Release Slot
+                                            </button>
+                                        ` : (
+                                            currentRole === 'ADMIN' ? `
+                                                <button onclick="completeAppointment(${a.id})" class="btn btn-success" style="padding: 6px 12px; font-size: 11px;">
+                                                    Complete & Bill
+                                                </button>
+                                                <button onclick="cancelAppointment(${a.id})" class="btn btn-danger" style="padding: 6px 12px; font-size: 11px; margin-left: 6px;">
+                                                    👑 Admin Cancel
+                                                </button>
+                                            ` : `
+                                                <button onclick="completeAppointment(${a.id})" class="btn btn-success" style="padding: 6px 12px; font-size: 11px;">
+                                                    Complete & Bill
+                                                </button>
+                                            `
+                                        )
+                                    ) : (
+                                        a.status === 'COMPLETED' ? (
+                                            `<button onclick="switchTab('tab-billing')" class="btn btn-primary" style="padding: 6px 12px; font-size: 11px;">
+                                                💳 View Invoice #${a.invoiceId || 'SYNC'} (₹)
+                                            </button>`
+                                        ) : `<span class="badge CANCELLED">Slot Released</span>`
+                                    )}
+                                </td>
+                            </tr>
+                        `).join("");
+                    } else {
+                        const emptyMsg = currentRole === 'PATIENT' 
+                            ? "You have no active outpatient bookings. Choose a specialist above to book your consultation!"
+                            : "No hospital bookings recorded in system.";
+                        tbody.innerHTML = `<tr><td colspan="7" style="text-align: center; color: var(--text-muted);">${emptyMsg}</td></tr>`;
+                    }
                 }
             }
         }
 
-        // Load Invoices
+        // Load Invoices (Role Filtered)
         async function loadInvoices() {
             const res = await api("/billing/invoices");
             const tbody = document.querySelector("#invoicesTable tbody");
@@ -1768,8 +1979,17 @@ Ready for inbound patient, doctor, and administrative traffic...
                 invoices = res.data;
                 document.getElementById("statInvoiceCount").innerText = `${invoices.length}`;
 
-                if (invoices.length > 0) {
-                    tbody.innerHTML = invoices.map(inv => `
+                // If Patient, filter to Alice Smith
+                let displayInvoices = invoices;
+                if (currentRole === "PATIENT") {
+                    displayInvoices = invoices.filter(inv => 
+                        (inv.patientName && inv.patientName.toLowerCase().includes("alice")) ||
+                        (inv.patientId == currentUserId)
+                    );
+                }
+
+                if (displayInvoices.length > 0) {
+                    tbody.innerHTML = displayInvoices.map(inv => `
                         <tr>
                             <td><code>#INV-${inv.id}</code></td>
                             <td><code>#APT-${inv.appointmentId}</code></td>
@@ -1782,7 +2002,7 @@ Ready for inbound patient, doctor, and administrative traffic...
                             <td>
                                 ${inv.status === 'UNPAID' ? `
                                     <button onclick="openReceiptModal(${JSON.stringify(inv).replace(/"/g, '&quot;')})" class="btn btn-success" style="padding: 6px 12px; font-size: 11px;">
-                                        View & Settle
+                                        💳 Settle Bill (₹)
                                     </button>
                                 ` : `
                                     <button onclick="openReceiptModal(${JSON.stringify(inv).replace(/"/g, '&quot;')})" class="btn btn-primary" style="padding: 6px 12px; font-size: 11px;">
@@ -1793,7 +2013,10 @@ Ready for inbound patient, doctor, and administrative traffic...
                         </tr>
                     `).join("");
                 } else {
-                    tbody.innerHTML = `<tr><td colspan="9" style="text-align: center; color: var(--text-muted);">No invoices generated. Complete a consultation appointment to trigger billing!</td></tr>`;
+                    const emptyMsg = currentRole === 'PATIENT'
+                        ? "No outstanding medical invoices for Alice Smith. Once a consultation is completed, your invoice with automated 5% GST appears here."
+                        : "No invoices generated across hospital ledger.";
+                    tbody.innerHTML = `<tr><td colspan="9" style="text-align: center; color: var(--text-muted);">${emptyMsg}</td></tr>`;
                 }
             }
         }
