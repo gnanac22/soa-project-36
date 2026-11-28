@@ -36,6 +36,10 @@ public class Doctor {
 
     private String status = "ACTIVE";
 
+    @OneToMany(cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    @JoinColumn(name = "doctorId")
+    private java.util.List<TimeSlot> timeSlots = new java.util.ArrayList<>();
+
     public Doctor() {}
 
     public Doctor(String name, String specialization, String department, String facilityId,
@@ -129,5 +133,13 @@ public class Doctor {
 
     public void setStatus(String status) {
         this.status = status;
+    }
+
+    public java.util.List<TimeSlot> getTimeSlots() {
+        return timeSlots;
+    }
+
+    public void setTimeSlots(java.util.List<TimeSlot> timeSlots) {
+        this.timeSlots = timeSlots;
     }
 }
