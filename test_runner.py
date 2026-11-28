@@ -66,31 +66,42 @@ def run_demonstration():
         print(f"    • Rejection  : {unauth_resp.get('error')}")
 
         print("\n  [User Registration & JWT Issuance]")
-        # Register Patient
-        _, pat_auth = http_req(f"{GATEWAY_URL}/auth/register", method="POST", data={
-            "username": "jane_doe",
+        # Register Patient (or authenticate if already present)
+        ts_id = int(time.time())
+        status_pat, pat_auth = http_req(f"{GATEWAY_URL}/auth/register", method="POST", data={
+            "username": f"patient_{ts_id}",
             "password": "PasswordJane123!",
             "fullName": "Jane Doe",
-            "email": "jane.doe@medicare.com",
+            "email": f"patient_{ts_id}@medicare.com",
             "role": "PATIENT"
         })
+        if status_pat != 201 or "token" not in pat_auth:
+            _, pat_auth = http_req(f"{GATEWAY_URL}/auth/login", method="POST", data={
+                "username": "patient_alice",
+                "password": "Pass123!Secure"
+            })
         pat_token = pat_auth["token"]
         pat_headers = {"Authorization": f"Bearer {pat_token}"}
         print_sub("Registered Patient", f"{pat_auth['username']} (ID: {pat_auth['userId']})")
         print_sub("Role", pat_auth['role'])
         print_sub("JWT Bearer Token", pat_token[:38] + "...")
 
-        # Register System Administrator (Role: ADMIN)
-        _, admin_auth = http_req(f"{GATEWAY_URL}/auth/register", method="POST", data={
-            "username": "sys_admin",
-            "password": "AdminPass123!",
-            "fullName": "System Administrator",
-            "email": "admin@medicare.com",
-            "role": "ADMIN"
+        # Authenticate as System Administrator (Role: ADMIN)
+        status_admin, admin_auth = http_req(f"{GATEWAY_URL}/auth/login", method="POST", data={
+            "username": "admin",
+            "password": "Admin@1234!"
         })
+        if status_admin != 200 or "token" not in admin_auth:
+            status_admin, admin_auth = http_req(f"{GATEWAY_URL}/auth/register", method="POST", data={
+                "username": f"admin_runner_{int(time.time())}",
+                "password": "AdminPass123!",
+                "fullName": "System Administrator",
+                "email": f"admin_runner_{int(time.time())}@medicare.com",
+                "role": "ADMIN"
+            })
         admin_token = admin_auth["token"]
         admin_headers = {"Authorization": f"Bearer {admin_token}"}
-        print_sub("Registered Administrator", f"{admin_auth['username']} (Role: {admin_auth['role']})")
+        print_sub("Authenticated Administrator", f"{admin_auth['username']} (Role: {admin_auth['role']})")
 
         # STEP 3: Doctor Profile & Multi-facility Slot Management
         print_step("STEP 3: Physician Profile Management & Time-Slot Allocations (Admin Only)")
