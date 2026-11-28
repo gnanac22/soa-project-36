@@ -43,9 +43,9 @@ def init_db():
         INSERT INTO doctors (name, specialization, department, facility_id, facility_name, email, phone, consultation_fee, status)
         VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')
         """, [
-            ("Dr. Sarah Palmer", "Cardiology", "Cardiovascular Medicine", "FAC-001", "MediCare Central Hospital", "sarah.palmer@medicare.com", "+1-800-555-0101", 150.00),
-            ("Dr. Gregory House", "General Medicine", "Diagnostic Medicine", "FAC-002", "MediCare Westside Clinic", "gregory.house@medicare.com", "+1-800-555-0102", 200.00),
-            ("Dr. James Wilson", "Oncology", "Cancer Care Institute", "FAC-003", "Downtown Health Pavilion", "james.wilson@medicare.com", "+1-800-555-0103", 180.00)
+            ("Dr. Sarah Palmer", "Cardiology", "Cardiovascular Medicine", "FAC-001", "MediCare Central Hospital", "sarah.palmer@medicare.com", "+91-98765-01101", 1200.00),
+            ("Dr. Gregory House", "General Medicine", "Diagnostic Medicine", "FAC-002", "MediCare Westside Clinic", "gregory.house@medicare.com", "+91-98765-01102", 1500.00),
+            ("Dr. James Wilson", "Oncology", "Cancer Care Institute", "FAC-003", "Downtown Health Pavilion", "james.wilson@medicare.com", "+91-98765-01103", 1800.00)
         ])
         # Also seed availability slots for tomorrow
         import datetime

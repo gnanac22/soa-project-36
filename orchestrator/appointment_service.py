@@ -339,10 +339,10 @@ class AppointmentHandler(BaseHTTPRequestHandler):
                 return
 
             # Inter-service call (Appointment -> Doctor): Get Doctor consultation fee
-            fee = 100.0
+            fee = 800.0
             try:
                 doc = self._call_service("DOCTOR-SERVICE", f"/doctors/{appt[3]}")
-                fee = float(doc.get("consultationFee", 100.0))
+                fee = float(doc.get("consultationFee", 800.0))
             except Exception:
                 pass
 
@@ -357,7 +357,7 @@ class AppointmentHandler(BaseHTTPRequestHandler):
                     "doctorName": appt[4],
                     "facilityId": appt[5],
                     "consultationFee": fee,
-                    "facilityCharge": 25.0,
+                    "facilityCharge": 250.0,
                     "discountAmount": 0.0
                 })
                 invoice_id = invoice_resp.get("id")

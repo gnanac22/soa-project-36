@@ -1276,7 +1276,7 @@
                     <div>
                         <h2 style="font-size: 18px; font-weight: 800; color: #0f172a;">💳 Outpatient Consultation Billing & Automated GST Calculation (₹ INR)</h2>
                         <p style="font-size: 13px; color: var(--text-muted);">
-                            Formula: <code>Total = Consultation Fee (₹) + Facility Surcharge (₹25.00) + 5% GST</code>
+                            Formula: <code>Total = Consultation Fee (₹) + Facility Surcharge (₹250.00) + 5% GST</code>
                         </p>
                     </div>
                     <span class="badge PAID">Indian Rupee (INR ₹) Gateway</span>
@@ -1360,19 +1360,19 @@ Ready for inbound patient, doctor, and administrative traffic...
                 <div style="border-top: 1px dashed #cbd5e1; border-bottom: 1px dashed #cbd5e1; padding: 14px 0; margin-bottom: 16px;">
                     <div style="display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 13px;">
                         <span>Physician Consultation Fee</span>
-                        <strong id="rcptConsultationFee">₹800.00</strong>
+                        <strong id="rcptConsultationFee">₹1,200.00</strong>
                     </div>
                     <div style="display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 13px;">
                         <span>Facility Outpatient Surcharge</span>
-                        <strong id="rcptFacilityCharge">₹25.00</strong>
+                        <strong id="rcptFacilityCharge">₹250.00</strong>
                     </div>
                     <div style="display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 13px;">
                         <span>Tax (5% GST)</span>
-                        <strong id="rcptTaxAmount">₹41.25</strong>
+                        <strong id="rcptTaxAmount">₹72.50</strong>
                     </div>
                     <div style="display: flex; justify-content: space-between; font-size: 16px; font-weight: 800; color: #0f172a; margin-top: 10px; border-top: 1px solid #e2e8f0; padding-top: 8px;">
                         <span>Total Payable (INR)</span>
-                        <span id="rcptTotalPayable" style="color: #059669;">₹866.25</span>
+                        <span id="rcptTotalPayable" style="color: #059669;">₹1,522.50</span>
                     </div>
                 </div>
 
@@ -2020,10 +2020,10 @@ Ready for inbound patient, doctor, and administrative traffic...
                 facilityName: "MediCare Central Hospital",
                 email: "marcus.vance@medicare.com",
                 phone: "+91-98765-11223",
-                consultationFee: 800.00
+                consultationFee: 1200.00
             });
             const newDocId = docRes.data.id;
-            showToast(`Created physician: ${docName} (Fee: ₹800)`, "success");
+            showToast(`Created physician: ${docName} (Fee: ₹1,200)`, "success");
             await new Promise(r => setTimeout(r, 900));
 
             // Step 3: Add Slot
@@ -2080,7 +2080,7 @@ Ready for inbound patient, doctor, and administrative traffic...
             termLog(`Demo: Completing Appointment #${newApptId} -> Triggering Feign BillingClient...`, "FEIGN");
             const compRes = await api(`/appointments/${newApptId}/complete`, "PUT");
             const invoiceId = compRes.data.invoiceId;
-            showToast(`Consultation completed! Invoice #${invoiceId} generated (₹800.00 Fee + ₹25.00 Facility + 5% GST = ₹866.25)`, "success");
+            showToast(`Consultation completed! Invoice #${invoiceId} generated (₹1,200.00 Fee + ₹250.00 Facility + 5% GST = ₹1,522.50)`, "success");
             await new Promise(r => setTimeout(r, 1000));
 
             // Step 7: Settle Payment

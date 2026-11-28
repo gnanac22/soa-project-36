@@ -201,8 +201,8 @@ class BillingHandler(BaseHTTPRequestHandler):
                 self._send_json(200, {"id": existing[0], "appointmentId": appointment_id, "totalPayable": existing[1], "status": existing[2]})
                 return
 
-            fee = float(data.get("consultationFee", 100.0))
-            facility_charge = float(data.get("facilityCharge", 25.0))
+            fee = float(data.get("consultationFee", 800.0))
+            facility_charge = float(data.get("facilityCharge", 250.0))
             discount = float(data.get("discountAmount", 0.0))
             subtotal = max(0.0, fee + facility_charge - discount)
             tax_rate = 0.05

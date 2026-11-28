@@ -113,7 +113,7 @@ def run_demonstration():
             "facilityName": "MediCare Central Hospital",
             "email": "dr.watson@medicare.com",
             "phone": "+1-800-Watson-MD",
-            "consultationFee": 120.00
+            "consultationFee": 800.00
         }, headers=admin_headers)
         doc_id = doctor["id"]
         print_sub("Created Physician Profile", f"{doctor['name']} (ID: {doc_id})")
