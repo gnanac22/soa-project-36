@@ -83,7 +83,9 @@ class EurekaHandler(BaseHTTPRequestHandler):
             rows_html = ""
             for app, insts in apps.items():
                 for inst in insts:
-                    rows_html += f"<tr><td><span style='background:#dcfce7;color:#166534;padding:3px 8px;border-radius:12px;font-weight:bold;'>{inst.get('status','UP')}</span></td><td><strong>{app}</strong></td><td>{inst.get('instanceId')}</td><td>http://{inst.get('host')}:{inst.get('port')}</td><td>{inst.get('port')}</td></tr>"
+                    port = inst.get('port')
+                    url = f"http://localhost:{port}/"
+                    rows_html += f"<tr><td><span style='background:#dcfce7;color:#166534;padding:4px 10px;border-radius:12px;font-weight:bold;'>{inst.get('status','UP')}</span></td><td><strong>{app}</strong></td><td><code>{inst.get('instanceId')}</code></td><td><a href='{url}' target='_blank' style='color:#0284c7;font-weight:600;text-decoration:none;'>{url} &rarr;</a></td><td><strong>{port}</strong></td></tr>"
             
             if not rows_html:
                 rows_html = "<tr><td colspan='5' style='text-align:center;color:#64748b;'>No applications currently registered.</td></tr>"

@@ -81,6 +81,30 @@ class DoctorHandler(BaseHTTPRequestHandler):
         path = parsed_url.path.rstrip('/')
         query_params = urllib.parse.parse_qs(parsed_url.query)
 
+        if path == "" or path == "/":
+            from orchestrator.html_helper import get_service_landing_html
+            content = get_service_landing_html(
+                "Doctor Service (Physician Profiles & Schedules)",
+                8082,
+                "Coordinates doctor availability schedules, physician profile management, and multi-facility consultation time-slot allocations.",
+                [
+                    {"method": "GET", "path": "/doctors", "desc": "List registered physicians (filters: specialization, facilityId)", "auth": "Bearer JWT"},
+                    {"method": "POST", "path": "/doctors", "desc": "Register new doctor profile with consultation fee", "auth": "Bearer JWT"},
+                    {"method": "GET", "path": "/doctors/1", "desc": "Get specific physician profile details", "auth": "Bearer JWT"},
+                    {"method": "POST", "path": "/doctors/1/slots", "desc": "Allocate availability time slots across facilities", "auth": "Bearer JWT"},
+                    {"method": "GET", "path": "/doctors/1/slots", "desc": "Query doctor availability time slots", "auth": "Bearer JWT"},
+                    {"method": "PUT", "path": "/doctors/1/slots/1/book", "desc": "Atomically reserve time slot (called by Appointment Service)", "auth": "Bearer JWT"},
+                    {"method": "PUT", "path": "/doctors/1/slots/1/release", "desc": "Release time slot back to available pool on cancellation", "auth": "Bearer JWT"},
+                    {"method": "GET", "path": "/health", "desc": "Health check status endpoint", "auth": "Public"}
+                ]
+            )
+            self.send_response(200)
+            self.send_header('Content-Type', 'text/html; charset=utf-8')
+            self.send_header('Content-Length', str(len(content)))
+            self.end_headers()
+            self.wfile.write(content)
+            return
+
         if path == "/health" or path == "/actuator/health":
             self._send_json(200, {"status": "UP", "service": "doctor-service"})
             return

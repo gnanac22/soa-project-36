@@ -54,6 +54,28 @@ class BillingHandler(BaseHTTPRequestHandler):
         path = parsed_url.path.rstrip('/')
         query_params = urllib.parse.parse_qs(parsed_url.query)
 
+        if path == "" or path == "/":
+            from orchestrator.html_helper import get_service_landing_html
+            content = get_service_landing_html(
+                "Billing Service (Outpatient Consultation Billing)",
+                8084,
+                "Executes outpatient consultation billing calculation, applies doctor consultation fees, facility surcharges, 5% tax, and processes payments.",
+                [
+                    {"method": "GET", "path": "/billing/invoices", "desc": "List consultation invoices (filters: patientId, status)", "auth": "Bearer JWT"},
+                    {"method": "POST", "path": "/billing/invoices", "desc": "Generate invoice (invoked by Appointment Service upon consultation)", "auth": "Bearer JWT"},
+                    {"method": "GET", "path": "/billing/invoices/1", "desc": "Get specific consultation invoice details", "auth": "Bearer JWT"},
+                    {"method": "GET", "path": "/billing/invoices/appointment/1", "desc": "Get invoice generated for appointment ID", "auth": "Bearer JWT"},
+                    {"method": "POST", "path": "/billing/invoices/1/pay", "desc": "Settle invoice payment (CREDIT_CARD, INSURANCE, ONLINE)", "auth": "Bearer JWT"},
+                    {"method": "GET", "path": "/health", "desc": "Health check status endpoint", "auth": "Public"}
+                ]
+            )
+            self.send_response(200)
+            self.send_header('Content-Type', 'text/html; charset=utf-8')
+            self.send_header('Content-Length', str(len(content)))
+            self.end_headers()
+            self.wfile.write(content)
+            return
+
         if path == "/health" or path == "/actuator/health":
             self._send_json(200, {"status": "UP", "service": "billing-service"})
             return

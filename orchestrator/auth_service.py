@@ -43,6 +43,26 @@ class AuthHandler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         path = self.path.split('?')[0].rstrip('/')
+        if path == "" or path == "/":
+            from orchestrator.html_helper import get_service_landing_html
+            content = get_service_landing_html(
+                "Auth Service (JWT Identity Provider)",
+                8081,
+                "Manages user registration, BCrypt password hashing, and HMAC-SHA256 JWT token generation and validation for patient health data safeguarding.",
+                [
+                    {"method": "POST", "path": "/auth/register", "desc": "Register new PATIENT or DOCTOR user", "auth": "Public"},
+                    {"method": "POST", "path": "/auth/login", "desc": "Authenticate credentials & obtain Bearer JWT token", "auth": "Public"},
+                    {"method": "GET", "path": "/auth/validate", "desc": "Verify token signature, validity, and claims", "auth": "Bearer JWT"},
+                    {"method": "GET", "path": "/health", "desc": "Health check status endpoint", "auth": "Public"}
+                ]
+            )
+            self.send_response(200)
+            self.send_header('Content-Type', 'text/html; charset=utf-8')
+            self.send_header('Content-Length', str(len(content)))
+            self.end_headers()
+            self.wfile.write(content)
+            return
+
         if path == "/health" or path == "/actuator/health":
             self._send_json(200, {"status": "UP", "service": "auth-service"})
         elif path == "/auth/validate":

@@ -86,6 +86,29 @@ class AppointmentHandler(BaseHTTPRequestHandler):
         path = parsed_url.path.rstrip('/')
         query_params = urllib.parse.parse_qs(parsed_url.query)
 
+        if path == "" or path == "/":
+            from orchestrator.html_helper import get_service_landing_html
+            content = get_service_landing_html(
+                "Appointment Service (Booking Lifecycle Orchestration)",
+                8083,
+                "Manages appointment booking lifecycles, eliminates scheduling conflicts, and coordinates inter-service calls with Doctor Service and Billing Service.",
+                [
+                    {"method": "GET", "path": "/appointments", "desc": "List appointments (filters: patientId, doctorId, status)", "auth": "Bearer JWT"},
+                    {"method": "POST", "path": "/appointments", "desc": "Book appointment (verifies conflict & locks doctor slot)", "auth": "Bearer JWT"},
+                    {"method": "GET", "path": "/appointments/1", "desc": "Get appointment details by ID", "auth": "Bearer JWT"},
+                    {"method": "GET", "path": "/appointments/1/details", "desc": "Hydrated view aggregating Appointment + Doctor + Billing Invoice", "auth": "Bearer JWT"},
+                    {"method": "PUT", "path": "/appointments/1/complete", "desc": "Complete appointment (triggers Billing Service consultation invoice)", "auth": "Bearer JWT"},
+                    {"method": "PUT", "path": "/appointments/1/cancel", "desc": "Cancel appointment (invokes Doctor Service to release slot)", "auth": "Bearer JWT"},
+                    {"method": "GET", "path": "/health", "desc": "Health check status endpoint", "auth": "Public"}
+                ]
+            )
+            self.send_response(200)
+            self.send_header('Content-Type', 'text/html; charset=utf-8')
+            self.send_header('Content-Length', str(len(content)))
+            self.end_headers()
+            self.wfile.write(content)
+            return
+
         if path == "/health" or path == "/actuator/health":
             self._send_json(200, {"status": "UP", "service": "appointment-service"})
             return
