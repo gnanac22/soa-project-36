@@ -80,20 +80,20 @@ def run_demonstration():
         print_sub("Role", pat_auth['role'])
         print_sub("JWT Bearer Token", pat_token[:38] + "...")
 
-        # Register Doctor
-        _, doc_auth = http_req(f"{GATEWAY_URL}/auth/register", method="POST", data={
-            "username": "dr_watson",
-            "password": "DoctorPass123!",
-            "fullName": "Dr. John Watson",
-            "email": "dr.watson@medicare.com",
-            "role": "DOCTOR"
+        # Register System Administrator (Role: ADMIN)
+        _, admin_auth = http_req(f"{GATEWAY_URL}/auth/register", method="POST", data={
+            "username": "sys_admin",
+            "password": "AdminPass123!",
+            "fullName": "System Administrator",
+            "email": "admin@medicare.com",
+            "role": "ADMIN"
         })
-        doc_token = doc_auth["token"]
-        doc_headers = {"Authorization": f"Bearer {doc_token}"}
-        print_sub("Registered Doctor User", f"{doc_auth['username']} (Role: {doc_auth['role']})")
+        admin_token = admin_auth["token"]
+        admin_headers = {"Authorization": f"Bearer {admin_token}"}
+        print_sub("Registered Administrator", f"{admin_auth['username']} (Role: {admin_auth['role']})")
 
         # STEP 3: Doctor Profile & Multi-facility Slot Management
-        print_step("STEP 3: Physician Profile Management & Time-Slot Allocations")
+        print_step("STEP 3: Physician Profile Management & Time-Slot Allocations (Admin Only)")
         _, doctor = http_req(f"{GATEWAY_URL}/doctors", method="POST", data={
             "name": "Dr. John Watson",
             "specialization": "General Medicine",
@@ -103,7 +103,7 @@ def run_demonstration():
             "email": "dr.watson@medicare.com",
             "phone": "+1-800-Watson-MD",
             "consultationFee": 120.00
-        }, headers=doc_headers)
+        }, headers=admin_headers)
         doc_id = doctor["id"]
         print_sub("Created Physician Profile", f"{doctor['name']} (ID: {doc_id})")
         print_sub("Specialization", doctor['specialization'])
@@ -117,7 +117,7 @@ def run_demonstration():
             "slotDate": "2026-11-15",
             "startTime": "09:00",
             "endTime": "09:30"
-        }, headers=doc_headers)
+        }, headers=admin_headers)
         print_sub("Allocated Slot 1 (Central)", f"{slot1['slotDate']} {slot1['startTime']}-{slot1['endTime']} | Status: {slot1['status']}")
 
         _, slot2 = http_req(f"{GATEWAY_URL}/doctors/{doc_id}/slots", method="POST", data={
@@ -126,7 +126,7 @@ def run_demonstration():
             "slotDate": "2026-11-15",
             "startTime": "10:30",
             "endTime": "11:00"
-        }, headers=doc_headers)
+        }, headers=admin_headers)
         print_sub("Allocated Slot 2 (West Pav)", f"{slot2['slotDate']} {slot2['startTime']}-{slot2['endTime']} | Status: {slot2['status']}")
 
         # STEP 4: Appointment Booking & Conflict Elimination
@@ -205,7 +205,7 @@ def run_demonstration():
         print_sub("Cancelled Appointment", f"Status: {cancelled_appt['status']}")
 
         # Verify Slot Released
-        _, slots_after = http_req(f"{GATEWAY_URL}/doctors/{doc_id}/slots", headers=doc_headers)
+        _, slots_after = http_req(f"{GATEWAY_URL}/doctors/{doc_id}/slots", headers=admin_headers)
         for s in slots_after:
             if s["id"] == slot2["id"]:
                 print_sub("Doctor Slot 2 Status", f"{s['status']} (Successfully released back to pool!)")

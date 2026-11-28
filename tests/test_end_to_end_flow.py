@@ -137,20 +137,32 @@ class TestEndToEndHealthcarePlatform(unittest.TestCase):
 
     def test_04_doctor_schedule_and_slot_management(self):
         """Task: Develop APIs for booking and schedule management & automate doctor time-slot allocations"""
-        # Register a Doctor user to obtain Doctor JWT token
+        # 1. RBAC Test: Non-admin (Patient) attempting to create doctor profile must be rejected with 403 Forbidden
+        _, pat_auth = http_req(f"{GATEWAY_URL}/auth/login", method="POST", data={
+            "username": "pat_john",
+            "password": "SecurePassword123!"
+        })
+        pat_headers = {"Authorization": f"Bearer {pat_auth['token']}"}
+        status_forbidden, forbidden_resp = http_req(f"{GATEWAY_URL}/doctors", method="POST", data={
+            "name": "Unauthorized Attempt", "specialization": "None", "facilityId": "FAC-001", "email": "fail@test.com"
+        }, headers=pat_headers)
+        self.assertEqual(status_forbidden, 403)
+        self.assertIn("error", forbidden_resp)
+
+        # 2. Register an Administrator to perform doctor management
         http_req(f"{GATEWAY_URL}/auth/register", method="POST", data={
-            "username": "dr_sarah",
-            "password": "PasswordDoctor123!",
-            "fullName": "Dr. Sarah Palmer",
-            "email": "dr.sarah@medicare.test",
-            "role": "DOCTOR"
+            "username": "admin_user",
+            "password": "AdminPassword123!",
+            "fullName": "Clinic Administrator",
+            "email": "admin.user@medicare.test",
+            "role": "ADMIN"
         })
-        _, doc_auth = http_req(f"{GATEWAY_URL}/auth/login", method="POST", data={
-            "username": "dr_sarah",
-            "password": "PasswordDoctor123!"
+        _, admin_auth = http_req(f"{GATEWAY_URL}/auth/login", method="POST", data={
+            "username": "admin_user",
+            "password": "AdminPassword123!"
         })
-        doc_token = doc_auth["token"]
-        headers = {"Authorization": f"Bearer {doc_token}"}
+        admin_token = admin_auth["token"]
+        headers = {"Authorization": f"Bearer {admin_token}"}
 
         # 1. Create Doctor Profile
         doctor_payload = {

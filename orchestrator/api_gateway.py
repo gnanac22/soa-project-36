@@ -93,6 +93,20 @@ class GatewayHandler(BaseHTTPRequestHandler):
                 return
             user_claims = validation
 
+            # Role-Based Access Control (RBAC): Admin Privileges Guard
+            role = user_claims.get("role", "").upper()
+            # Only ADMIN can create or edit doctors
+            if path == "/doctors" and method == "POST" and role != "ADMIN":
+                self._send_json(403, {"error": "Access Denied: Only ADMIN is authorized to create doctor profiles."})
+                return
+            if path.startswith("/doctors/") and "/slots" not in path and method in ("PUT", "DELETE") and role != "ADMIN":
+                self._send_json(403, {"error": "Access Denied: Only ADMIN is authorized to edit or delete physician profiles."})
+                return
+            # Only ADMIN or DOCTOR can allocate slots
+            if "/slots" in path and method == "POST" and role not in ("ADMIN", "DOCTOR"):
+                self._send_json(403, {"error": "Access Denied: Only ADMIN or DOCTOR is authorized to allocate consultation slots."})
+                return
+
         # 2. Service Discovery & Load Balancing via Eureka
         eureka_client: EurekaClient = self.server.eureka_client
         instance = eureka_client.get_next_instance(target_service)

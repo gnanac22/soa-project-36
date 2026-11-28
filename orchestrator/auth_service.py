@@ -21,6 +21,17 @@ def init_db():
         role TEXT NOT NULL
     )
     """)
+    # Pre-seed default Admin, Doctor, and Patient
+    cursor.execute("SELECT COUNT(*) FROM users")
+    if cursor.fetchone()[0] == 0:
+        cursor.executemany("""
+        INSERT OR IGNORE INTO users (username, password_hash, full_name, email, role)
+        VALUES (?, ?, ?, ?, ?)
+        """, [
+            ("admin", hash_pw("Admin@1234!"), "MediCare System Administrator", "admin@medicare.com", "ADMIN"),
+            ("dr_house", hash_pw("Pass123!Secure"), "Dr. Gregory House", "house@medicare.com", "DOCTOR"),
+            ("patient_alice", hash_pw("Pass123!Secure"), "Alice Smith", "alice@medicare.com", "PATIENT")
+        ])
     conn.commit()
     conn.close()
 

@@ -17,6 +17,7 @@
             --success: #16a34a;
             --warning: #ea580c;
             --danger: #dc2626;
+            --admin: #b45309;
         }
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
         body { background: var(--bg); color: var(--text); padding-bottom: 50px; }
@@ -41,6 +42,8 @@
         button:hover { background: var(--primary-dark); }
         button.secondary { background: #e2e8f0; color: var(--text); }
         button.secondary:hover { background: #cbd5e1; }
+        button.admin { background: var(--admin); color: white; }
+        button.admin:hover { background: #92400e; }
         button.success { background: var(--success); }
         button.danger { background: var(--danger); }
         
@@ -49,6 +52,7 @@
         .badge.COMPLETED { background: #e0e7ff; color: #3730a3; }
         .badge.UNPAID, .badge.BOOKED { background: #fef9c3; color: #854d0e; }
         .badge.CANCELLED { background: #fee2e2; color: #991b1b; }
+        .badge.ADMIN { background: #fef08a; color: #854d0e; font-weight: 700; border: 1px solid #fde047; }
         
         table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 14px; }
         th, td { text-align: left; padding: 10px; border-bottom: 1px solid var(--border); }
@@ -56,6 +60,7 @@
         
         .log-box { background: #0f172a; color: #38bdf8; padding: 14px; border-radius: 8px; font-family: monospace; font-size: 13px; max-height: 220px; overflow-y: auto; white-space: pre-wrap; }
         .auth-bar { display: flex; justify-content: space-between; align-items: center; background: #e0f2fe; padding: 12px 18px; border-radius: 8px; margin-bottom: 24px; border: 1px solid #bae6fd; }
+        .rbac-alert { background: #fffbeb; border: 1px solid #fef3c7; color: #92400e; padding: 12px 16px; border-radius: 8px; margin-bottom: 16px; font-size: 13px; }
     </style>
 </head>
 <body>
@@ -76,9 +81,10 @@
     <div class="auth-bar">
         <div>
             <strong>Current Session:</strong> 
-            <span id="userStatus">Not Logged In (Using Default Patient Alice)</span>
+            <span id="userStatus">Not Logged In</span>
         </div>
-        <div style="display: flex; gap: 10px;">
+        <div style="display: flex; gap: 8px;">
+            <button onclick="loginAsAdmin()" class="admin">👑 Login as Administrator</button>
             <button onclick="loginAsPatient()" class="secondary">Login as Patient</button>
             <button onclick="loginAsDoctor()" class="secondary">Login as Doctor</button>
         </div>
@@ -103,10 +109,60 @@
         </div>
     </div>
 
+    <!-- Admin Doctor Management Section (Exclusive to Admin) -->
+    <div class="card" id="adminDoctorCard" style="margin-bottom: 24px;">
+        <h2>👑 Administrator Control Panel — Physician Registration & Profile Editor</h2>
+        <div id="adminNotice" class="rbac-alert">
+            ℹ️ <strong>Role-Based Access Control:</strong> Only the <strong>System Administrator</strong> is authorized to register physicians, update profiles, change consultation fees, or modify facilities.
+        </div>
+        <form id="doctorForm" onsubmit="handleCreateDoctor(event)">
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;">
+                <div>
+                    <label>Doctor Full Name</label>
+                    <input type="text" id="docName" placeholder="Dr. Evelyn Reed" required>
+                </div>
+                <div>
+                    <label>Specialization</label>
+                    <input type="text" id="docSpec" placeholder="Neurology" required>
+                </div>
+                <div>
+                    <label>Department</label>
+                    <input type="text" id="docDept" placeholder="Neurosciences" required>
+                </div>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;">
+                <div>
+                    <label>Facility</label>
+                    <select id="docFacility">
+                        <option value="FAC-001">MediCare Central Hospital</option>
+                        <option value="FAC-002">MediCare Westside Clinic</option>
+                        <option value="FAC-003">Downtown Health Pavilion</option>
+                    </select>
+                </div>
+                <div>
+                    <label>Email</label>
+                    <input type="email" id="docEmail" placeholder="evelyn.reed@medicare.com" required>
+                </div>
+                <div>
+                    <label>Phone</label>
+                    <input type="text" id="docPhone" placeholder="+1-800-555-0104">
+                </div>
+                <div>
+                    <label>Consultation Fee ($)</label>
+                    <input type="number" step="0.01" id="docFee" placeholder="175.00" required>
+                </div>
+            </div>
+            <button type="submit" class="admin" id="btnCreateDoc">👑 Register New Physician (Admin Privilege)</button>
+        </form>
+    </div>
+
     <div class="grid-2">
         <!-- Doctor Scheduling Section -->
         <div class="card">
             <h2>📅 Doctor Time-Slot Allocation</h2>
+            <div id="slotNotice" style="display: none;" class="rbac-alert">
+                🔒 <strong>Restricted:</strong> Time slot allocation requires <strong>ADMIN</strong> or <strong>DOCTOR</strong> role.
+            </div>
             <form id="slotForm" onsubmit="handleCreateSlot(event)">
                 <label>Select Doctor</label>
                 <select id="slotDoctorSelect"></select>
@@ -136,11 +192,11 @@
                         <input type="time" id="slotEndTime" value="09:30" required>
                     </div>
                 </div>
-                <button type="submit">Allocate Consultation Time Slot</button>
+                <button type="submit" id="btnCreateSlot">Allocate Consultation Time Slot</button>
             </form>
         </div>
 
-        <!-- Appointment Booking Section -->
+        <!-- Appointment Booking Section (Patient & Admin) -->
         <div class="card">
             <h2>📝 Book Outpatient Appointment</h2>
             <form id="bookingForm" onsubmit="handleBookAppointment(event)">
@@ -151,7 +207,7 @@
                 <input type="text" id="patientName" value="Alice Smith" required>
 
                 <label>Reason for Visit</label>
-                <input type="text" id="reasonForVisit" value="Annual Cardiovascular Consultation" required>
+                <input type="text" id="reasonForVisit" value="Cardiovascular Consultation" required>
 
                 <button type="submit" class="success">Confirm Appointment Booking (Locks Slot)</button>
             </form>
@@ -239,46 +295,182 @@ async function api(path, method = "GET", data = null) {
     }
 }
 
-async function loginAsPatient() {
-    const res = await api("/auth/register", "POST", {
-        username: "patient_alice",
-        password: "Pass123!Secure",
-        fullName: "Alice Smith",
-        email: "alice@medicare.com",
-        role: "PATIENT"
-    });
-    let authData = res.data;
-    if (res.status !== 201) {
-        const loginRes = await api("/auth/login", "POST", { username: "patient_alice", password: "Pass123!Secure" });
-        authData = loginRes.data;
+async function loginAsAdmin() {
+    let res = await api("/auth/login", "POST", { username: "admin", password: "Admin@1234!" });
+    if (res.status !== 200) {
+        res = await api("/auth/register", "POST", {
+            username: "admin",
+            password: "Admin@1234!",
+            fullName: "MediCare System Administrator",
+            email: "admin@medicare.com",
+            role: "ADMIN"
+        });
     }
-    jwtToken = authData.token;
-    currentUserId = authData.userId;
-    currentRole = authData.role;
-    document.getElementById("userStatus").innerHTML = `<strong>Logged in as:</strong> Alice Smith (Role: <span class="badge CONFIRMED">${authData.role}</span>)`;
-    log(`Authenticated as Patient: Alice Smith (JWT acquired)`);
+    jwtToken = res.data.token;
+    currentUserId = res.data.userId;
+    currentRole = "ADMIN";
+    document.getElementById("userStatus").innerHTML = `<strong>Logged in as:</strong> MediCare System Administrator (Role: <span class="badge ADMIN">👑 ADMIN - Full Control</span>)`;
+    log(`👑 Authenticated as System Administrator (Role: ADMIN). Full edit & management privileges unlocked.`);
+    updateRoleUI();
+    refreshAll();
+}
+
+async function loginAsPatient() {
+    let res = await api("/auth/login", "POST", { username: "patient_alice", password: "Pass123!Secure" });
+    if (res.status !== 200) {
+        res = await api("/auth/register", "POST", {
+            username: "patient_alice",
+            password: "Pass123!Secure",
+            fullName: "Alice Smith",
+            email: "alice@medicare.com",
+            role: "PATIENT"
+        });
+    }
+    jwtToken = res.data.token;
+    currentUserId = res.data.userId;
+    currentRole = "PATIENT";
+    document.getElementById("userStatus").innerHTML = `<strong>Logged in as:</strong> Alice Smith (Role: <span class="badge CONFIRMED">PATIENT</span>)`;
+    log(`Authenticated as Patient: Alice Smith (Role: PATIENT - View & Booking Privileges)`);
+    updateRoleUI();
     refreshAll();
 }
 
 async function loginAsDoctor() {
-    const res = await api("/auth/register", "POST", {
-        username: "dr_house",
-        password: "Pass123!Secure",
-        fullName: "Dr. Gregory House",
-        email: "house@medicare.com",
-        role: "DOCTOR"
-    });
-    let authData = res.data;
-    if (res.status !== 201) {
-        const loginRes = await api("/auth/login", "POST", { username: "dr_house", password: "Pass123!Secure" });
-        authData = loginRes.data;
+    let res = await api("/auth/login", "POST", { username: "dr_house", password: "Pass123!Secure" });
+    if (res.status !== 200) {
+        res = await api("/auth/register", "POST", {
+            username: "dr_house",
+            password: "Pass123!Secure",
+            fullName: "Dr. Gregory House",
+            email: "house@medicare.com",
+            role: "DOCTOR"
+        });
     }
-    jwtToken = authData.token;
-    currentUserId = authData.userId;
-    currentRole = authData.role;
-    document.getElementById("userStatus").innerHTML = `<strong>Logged in as:</strong> Dr. Gregory House (Role: <span class="badge UP">${authData.role}</span>)`;
-    log(`Authenticated as Doctor: Dr. Gregory House (JWT acquired)`);
+    jwtToken = res.data.token;
+    currentUserId = res.data.userId;
+    currentRole = "DOCTOR";
+    document.getElementById("userStatus").innerHTML = `<strong>Logged in as:</strong> Dr. Gregory House (Role: <span class="badge UP">DOCTOR</span>)`;
+    log(`Authenticated as Doctor: Dr. Gregory House (Role: DOCTOR - Schedule & Consultation Privileges)`);
+    updateRoleUI();
     refreshAll();
+}
+
+function updateRoleUI() {
+    const btnCreateDoc = document.getElementById("btnCreateDoc");
+    const slotNotice = document.getElementById("slotNotice");
+    const adminNotice = document.getElementById("adminNotice");
+
+    if (currentRole === "ADMIN") {
+        btnCreateDoc.disabled = false;
+        btnCreateDoc.style.opacity = "1";
+        btnCreateDoc.innerText = "👑 Register New Physician (Admin Privilege)";
+        adminNotice.style.background = "#dcfce7";
+        adminNotice.style.color = "#166534";
+        adminNotice.innerHTML = "✅ <strong>Administrator Access Verified:</strong> You have full privileges to register, edit, and manage all physicians, timetables, and billing records.";
+        slotNotice.style.display = "none";
+    } else {
+        btnCreateDoc.disabled = true;
+        btnCreateDoc.style.opacity = "0.6";
+        btnCreateDoc.innerText = "🔒 Admin Only (Login as Admin to Register/Edit Doctors)";
+        adminNotice.style.background = "#fffbeb";
+        adminNotice.style.color = "#92400e";
+        adminNotice.innerHTML = "🔒 <strong>Role Guard:</strong> Only the <strong>System Administrator</strong> can register or edit physician profiles. Please click '👑 Login as Administrator' above to manage.";
+        slotNotice.style.display = currentRole === "DOCTOR" ? "none" : "block";
+    }
+}
+
+async function handleCreateDoctor(e) {
+    e.preventDefault();
+    if (currentRole !== "ADMIN") {
+        alert("Access Denied: Only Administrator is authorized to register or edit doctor profiles.");
+        log("❌ Rejection: Access Denied. Role is not ADMIN.");
+        return;
+    }
+
+    const facSelect = document.getElementById("docFacility");
+    const payload = {
+        name: document.getElementById("docName").value,
+        specialization: document.getElementById("docSpec").value,
+        department: document.getElementById("docDept").value,
+        facilityId: facSelect.value,
+        facilityName: facSelect.options[facSelect.selectedIndex].text,
+        email: document.getElementById("docEmail").value,
+        phone: document.getElementById("docPhone").value,
+        consultationFee: parseFloat(document.getElementById("docFee").value)
+    };
+
+    log(`[Admin Action] Registering new doctor: ${payload.name}...`);
+    const res = await api("/doctors", "POST", payload);
+    if (res.status === 201) {
+        log(`✓ [Admin] Doctor profile created successfully! ID: ${res.data.id}`);
+        document.getElementById("doctorForm").reset();
+        refreshAll();
+    } else {
+        log(`❌ Error: ${res.data.error || JSON.stringify(res.data)}`);
+    }
+}
+
+async function handleCreateSlot(e) {
+    e.preventDefault();
+    if (currentRole !== "ADMIN" && currentRole !== "DOCTOR") {
+        alert("Access Denied: Only ADMIN or DOCTOR can allocate consultation time slots.");
+        log("❌ Rejection: Access Denied. Only ADMIN or DOCTOR can allocate slots.");
+        return;
+    }
+
+    const docId = document.getElementById("slotDoctorSelect").value;
+    const date = document.getElementById("slotDate").value;
+    const facSelect = document.getElementById("slotFacility");
+    const facId = facSelect.value;
+    const facName = facSelect.options[facSelect.selectedIndex].text;
+    const startTime = document.getElementById("slotStartTime").value;
+    const endTime = document.getElementById("slotEndTime").value;
+
+    const res = await api(`/doctors/${docId}/slots`, "POST", {
+        facilityId: facId,
+        facilityName: facName,
+        slotDate: date,
+        startTime: startTime,
+        endTime: endTime
+    });
+
+    if (res.status === 201) {
+        log(`✓ Allocated slot for Doctor ID ${docId}: ${date} ${startTime}-${endTime} at ${facName}`);
+        loadAvailableSlots();
+    } else {
+        log(`❌ Failed: ${res.data.error || JSON.stringify(res.data)}`);
+    }
+}
+
+async function handleBookAppointment(e) {
+    e.preventDefault();
+    const slotSelect = document.getElementById("bookingSlotSelect");
+    if (!slotSelect.value) return;
+
+    const slotInfo = JSON.parse(slotSelect.value);
+    const patName = document.getElementById("patientName").value;
+    const reason = document.getElementById("reasonForVisit").value;
+
+    log(`Orchestrating booking: checking patient conflict & locking doctor slot...`);
+    const res = await api("/appointments", "POST", {
+        patientId: currentUserId,
+        patientName: patName,
+        patientEmail: "patient@medicare.com",
+        doctorId: slotInfo.doctorId,
+        slotId: slotInfo.slotId,
+        appointmentDate: slotInfo.date,
+        startTime: slotInfo.start,
+        endTime: slotInfo.end,
+        reasonForVisit: reason
+    });
+
+    if (res.status === 201) {
+        log(`✓ Appointment #${res.data.id} Booked! Doctor slot locked atomically.`);
+        refreshAll();
+    } else {
+        log(`❌ Booking Failed: ${res.data.error || JSON.stringify(res.data)}`);
+        alert(`Booking Error: ${res.data.error}`);
+    }
 }
 
 async function loadEureka() {
@@ -329,63 +521,6 @@ async function loadAvailableSlots() {
     }
 }
 
-async function handleCreateSlot(e) {
-    e.preventDefault();
-    const docId = document.getElementById("slotDoctorSelect").value;
-    const date = document.getElementById("slotDate").value;
-    const facSelect = document.getElementById("slotFacility");
-    const facId = facSelect.value;
-    const facName = facSelect.options[facSelect.selectedIndex].text;
-    const startTime = document.getElementById("slotStartTime").value;
-    const endTime = document.getElementById("slotEndTime").value;
-
-    const res = await api(`/doctors/${docId}/slots`, "POST", {
-        facilityId: facId,
-        facilityName: facName,
-        slotDate: date,
-        startTime: startTime,
-        endTime: endTime
-    });
-
-    if (res.status === 201) {
-        log(`✓ Allocated new slot for Doctor ID ${docId}: ${date} ${startTime}-${endTime} at ${facName}`);
-        loadAvailableSlots();
-    } else {
-        log(`❌ Failed to create slot: ${JSON.stringify(res.data)}`);
-    }
-}
-
-async function handleBookAppointment(e) {
-    e.preventDefault();
-    const slotSelect = document.getElementById("bookingSlotSelect");
-    if (!slotSelect.value) return;
-
-    const slotInfo = JSON.parse(slotSelect.value);
-    const patName = document.getElementById("patientName").value;
-    const reason = document.getElementById("reasonForVisit").value;
-
-    log(`Orchestrating booking: checking patient conflict & locking doctor slot...`);
-    const res = await api("/appointments", "POST", {
-        patientId: currentUserId,
-        patientName: patName,
-        patientEmail: "patient@medicare.com",
-        doctorId: slotInfo.doctorId,
-        slotId: slotInfo.slotId,
-        appointmentDate: slotInfo.date,
-        startTime: slotInfo.start,
-        endTime: slotInfo.end,
-        reasonForVisit: reason
-    });
-
-    if (res.status === 201) {
-        log(`✓ Appointment #${res.data.id} Booked! Doctor slot locked atomically.`);
-        refreshAll();
-    } else {
-        log(`❌ Booking Failed: ${res.data.error || JSON.stringify(res.data)}`);
-        alert(`Booking Error: ${res.data.error}`);
-    }
-}
-
 async function loadAppointments() {
     const res = await api("/appointments");
     const tbody = document.querySelector("#appointmentsTable tbody");
@@ -403,6 +538,9 @@ async function loadAppointments() {
                         <button onclick="completeAppointment(${a.id})" class="success" style="padding: 4px 8px; font-size: 12px;">Complete & Bill</button>
                         <button onclick="cancelAppointment(${a.id})" class="danger" style="padding: 4px 8px; font-size: 12px; margin-left: 4px;">Cancel</button>
                     ` : (a.invoiceId ? `<span style="font-size: 12px; color: var(--primary);">Invoice #${a.invoiceId}</span>` : '-')}
+                    ${currentRole === 'ADMIN' && a.status === 'CONFIRMED' ? `
+                        <button onclick="cancelAppointment(${a.id})" class="danger" style="padding: 4px 8px; font-size: 11px; margin-left: 4px; background: #991b1b;">👑 Admin Cancel</button>
+                    ` : ''}
                 </td>
             </tr>
         `).join("");
@@ -412,13 +550,13 @@ async function loadAppointments() {
 }
 
 async function completeAppointment(id) {
-    log(`Marking Appointment #${id} Completed -> Triggering Billing Service Inter-service call...`);
+    log(`Marking Appointment #${id} Completed -> Triggering Billing Service...`);
     const res = await api(`/appointments/${id}/complete`, "PUT");
     if (res.status === 200) {
         log(`✓ Appointment completed! Outpatient Consultation Invoice #${res.data.invoiceId} generated.`);
         refreshAll();
     } else {
-        log(`❌ Error completing appointment: ${res.data.error}`);
+        log(`❌ Error: ${res.data.error}`);
     }
 }
 
@@ -479,7 +617,7 @@ function refreshAll() {
 
 // Initial setup
 document.getElementById("slotDate").value = new Date(Date.now() + 86400000).toISOString().split('T')[0];
-loginAsPatient();
+loginAsAdmin();
 </script>
 </body>
 </html>
