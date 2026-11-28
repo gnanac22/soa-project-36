@@ -1151,8 +1151,8 @@
                             <input type="text" id="admDocPhone" class="form-control" placeholder="+1-800-CARTER-MD">
                         </div>
                         <div class="form-group">
-                            <label class="form-label">Consultation Fee ($ USD)</label>
-                            <input type="number" step="0.01" id="admDocFee" class="form-control" placeholder="180.00" required>
+                            <label class="form-label">Consultation Fee (₹ INR)</label>
+                            <input type="number" step="0.01" id="admDocFee" class="form-control" placeholder="800.00" required>
                         </div>
                     </div>
 
@@ -1176,7 +1176,7 @@
                                 <th>Specialization</th>
                                 <th>Department</th>
                                 <th>Facility</th>
-                                <th>Consultation Fee</th>
+                                <th>Consultation Fee (₹)</th>
                                 <th>Actions</th>
                             </tr>
                         </thead>
@@ -1318,18 +1318,18 @@
         </section>
 
         <!-- ============================================================== -->
-        <!-- TAB 5: OUTPATIENT BILLING & INVOICES -->
+        <!-- TAB 5: OUTPATIENT BILLING & INVOICES (INR ₹) -->
         <!-- ============================================================== -->
         <section id="tab-billing" class="tab-content" style="display: none;">
             <div class="glass-card" style="margin-bottom: 24px;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
                     <div>
-                        <h2 style="font-size: 18px; font-weight: 800; color: white;">💳 Outpatient Consultation Billing & Automated VAT Calculation</h2>
+                        <h2 style="font-size: 18px; font-weight: 800; color: white;">💳 Outpatient Consultation Billing & Automated GST Calculation (₹ INR)</h2>
                         <p style="font-size: 13px; color: var(--text-muted);">
-                            Formula: <code>Total = Consultation Fee + Facility Surcharge ($25.00) + 5% VAT</code>
+                            Formula: <code>Total = Consultation Fee (₹) + Facility Surcharge (₹25.00) + 5% GST</code>
                         </p>
                     </div>
-                    <span class="badge PAID">Automated Financial Engine</span>
+                    <span class="badge PAID">Indian Rupee (INR ₹) Gateway</span>
                 </div>
 
                 <div class="table-responsive">
@@ -1339,10 +1339,10 @@
                                 <th>Invoice #</th>
                                 <th>Appt Ref</th>
                                 <th>Patient</th>
-                                <th>Consultation Fee</th>
-                                <th>Facility Surcharge</th>
-                                <th>5% VAT Tax</th>
-                                <th>Total Payable</th>
+                                <th>Consultation Fee (₹)</th>
+                                <th>Facility Surcharge (₹)</th>
+                                <th>5% GST Tax (₹)</th>
+                                <th>Total Payable (₹)</th>
                                 <th>Payment Status</th>
                                 <th>Settlement</th>
                             </tr>
@@ -1390,8 +1390,8 @@ Ready for inbound patient, doctor, and administrative traffic...
             <div class="receipt-stamp" id="receiptStamp">PAID</div>
             <div class="receipt-header">
                 <div>
-                    <h3 style="font-size: 18px; font-weight: 800;">MEDICARE HEALTH ALLIANCES</h3>
-                    <p style="font-size: 12px; color: #94a3b8;">Official Outpatient Consultation Invoice</p>
+                    <h3 style="font-size: 18px; font-weight: 800;">MEDICARE HEALTH ALLIANCES INDIA</h3>
+                    <p style="font-size: 12px; color: #94a3b8;">Official Outpatient Consultation Tax Invoice (₹ INR)</p>
                 </div>
                 <button onclick="closeReceiptModal()" style="background: transparent; border: none; color: white; font-size: 20px; cursor: pointer;">&times;</button>
             </div>
@@ -1410,32 +1410,33 @@ Ready for inbound patient, doctor, and administrative traffic...
                 <div style="border-top: 1px dashed #cbd5e1; border-bottom: 1px dashed #cbd5e1; padding: 14px 0; margin-bottom: 16px;">
                     <div style="display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 13px;">
                         <span>Physician Consultation Fee</span>
-                        <strong id="rcptConsultationFee">$120.00</strong>
+                        <strong id="rcptConsultationFee">₹800.00</strong>
                     </div>
                     <div style="display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 13px;">
                         <span>Facility Outpatient Surcharge</span>
-                        <strong id="rcptFacilityCharge">$25.00</strong>
+                        <strong id="rcptFacilityCharge">₹25.00</strong>
                     </div>
                     <div style="display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 13px;">
-                        <span>Tax (5% VAT)</span>
-                        <strong id="rcptTaxAmount">$7.25</strong>
+                        <span>Tax (5% GST)</span>
+                        <strong id="rcptTaxAmount">₹41.25</strong>
                     </div>
                     <div style="display: flex; justify-content: space-between; font-size: 16px; font-weight: 800; color: #0f172a; margin-top: 10px; border-top: 1px solid #e2e8f0; padding-top: 8px;">
-                        <span>Total Payable</span>
-                        <span id="rcptTotalPayable" style="color: #16a34a;">$152.25</span>
+                        <span>Total Payable (INR)</span>
+                        <span id="rcptTotalPayable" style="color: #16a34a;">₹866.25</span>
                     </div>
                 </div>
 
                 <div id="receiptActionBox" style="margin-top: 20px;">
-                    <label class="form-label" style="color: #475569;">Payment Method</label>
+                    <label class="form-label" style="color: #475569;">Select Indian Rupee Payment Gateway</label>
                     <select id="receiptPaymentMethod" class="form-control" style="background: #f8fafc; color: #0f172a; border-color: #cbd5e1; margin-bottom: 16px;">
-                        <option value="MEDICARE_PREMIUM_INSURANCE">MediCare Premium Insurance (Direct Settlement)</option>
-                        <option value="APPLE_PAY_CARD">Apple Pay / Visa Platinum</option>
-                        <option value="CORPORATE_HEALTH_PASS">Corporate Health Shield Card</option>
+                        <option value="UPI_GPAY_PHONEPE">UPI — Google Pay / PhonePe / Paytm / BHIM</option>
+                        <option value="AYUSHMAN_BHARAT_TPA">Ayushman Bharat / Cashless Health Insurance (TPA)</option>
+                        <option value="RUPAY_CARD_NETBANKING">RuPay Card / Debit & Credit Card / Net Banking</option>
+                        <option value="CORPORATE_HEALTH_PASS">Corporate Health Shield (Direct Settlement)</option>
                     </select>
 
                     <button class="btn btn-success" style="width: 100%;" onclick="submitModalPayment()">
-                        💳 Process & Settle Consultation Invoice
+                        💳 Process & Settle Consultation Invoice (₹ INR)
                     </button>
                 </div>
             </div>
@@ -1687,7 +1688,7 @@ Ready for inbound patient, doctor, and administrative traffic...
                             <td><span class="badge UP">${d.specialization}</span></td>
                             <td>${d.department}</td>
                             <td>${d.facilityName || d.facilityId}</td>
-                            <td><strong style="color: #34d399;">$${parseFloat(d.consultationFee).toFixed(2)}</strong></td>
+                            <td><strong style="color: #34d399;">₹${parseFloat(d.consultationFee).toFixed(2)}</strong></td>
                             <td>
                                 <button onclick="quickAllocateSlotForDoc(${d.id})" class="btn btn-primary" style="padding: 6px 12px; font-size: 11px;">
                                     + Add Slot
@@ -1702,7 +1703,7 @@ Ready for inbound patient, doctor, and administrative traffic...
                 // Populate Doctor dropdown in slot form
                 const slotDocSelect = document.getElementById("slotDocSelect");
                 slotDocSelect.innerHTML = doctors.map(d => `
-                    <option value="${d.id}">${d.name} (${d.specialization} — $${parseFloat(d.consultationFee).toFixed(2)})</option>
+                    <option value="${d.id}">${d.name} (${d.specialization} — ₹${parseFloat(d.consultationFee).toFixed(2)})</option>
                 `).join("");
 
                 // Load Available Slots for Patient Booking
@@ -1823,10 +1824,10 @@ Ready for inbound patient, doctor, and administrative traffic...
                             <td><code>#INV-${inv.id}</code></td>
                             <td><code>#APT-${inv.appointmentId}</code></td>
                             <td><strong>${inv.patientName}</strong></td>
-                            <td>$${inv.consultationFee.toFixed(2)}</td>
-                            <td>$${inv.facilityCharge.toFixed(2)}</td>
-                            <td>$${inv.taxAmount.toFixed(2)}</td>
-                            <td><strong style="color: #34d399; font-size: 15px;">$${inv.totalPayable.toFixed(2)}</strong></td>
+                            <td>₹${inv.consultationFee.toFixed(2)}</td>
+                            <td>₹${inv.facilityCharge.toFixed(2)}</td>
+                            <td>₹${inv.taxAmount.toFixed(2)}</td>
+                            <td><strong style="color: #34d399; font-size: 15px;">₹${inv.totalPayable.toFixed(2)}</strong></td>
                             <td><span class="badge ${inv.status}">${inv.status}</span></td>
                             <td>
                                 ${inv.status === 'UNPAID' ? `
@@ -1986,10 +1987,10 @@ Ready for inbound patient, doctor, and administrative traffic...
             selectedInvoiceForPayment = inv;
             document.getElementById("rcptPatientName").innerText = `Patient: ${inv.patientName}`;
             document.getElementById("rcptInvoiceId").innerText = `Invoice #: INV-${inv.id} (Appt #${inv.appointmentId})`;
-            document.getElementById("rcptConsultationFee").innerText = `$${inv.consultationFee.toFixed(2)}`;
-            document.getElementById("rcptFacilityCharge").innerText = `$${inv.facilityCharge.toFixed(2)}`;
-            document.getElementById("rcptTaxAmount").innerText = `$${inv.taxAmount.toFixed(2)}`;
-            document.getElementById("rcptTotalPayable").innerText = `$${inv.totalPayable.toFixed(2)}`;
+            document.getElementById("rcptConsultationFee").innerText = `₹${inv.consultationFee.toFixed(2)}`;
+            document.getElementById("rcptFacilityCharge").innerText = `₹${inv.facilityCharge.toFixed(2)}`;
+            document.getElementById("rcptTaxAmount").innerText = `₹${inv.taxAmount.toFixed(2)}`;
+            document.getElementById("rcptTotalPayable").innerText = `₹${inv.totalPayable.toFixed(2)}`;
 
             const stamp = document.getElementById("receiptStamp");
             const actionBox = document.getElementById("receiptActionBox");
@@ -2000,14 +2001,15 @@ Ready for inbound patient, doctor, and administrative traffic...
             } else {
                 stamp.classList.remove("stamped");
                 actionBox.innerHTML = `
-                    <label class="form-label" style="color: #475569;">Select Outpatient Settlement Method</label>
+                    <label class="form-label" style="color: #475569;">Select Indian Rupee Payment Gateway</label>
                     <select id="receiptPaymentMethod" class="form-control" style="background: #f8fafc; color: #0f172a; border-color: #cbd5e1; margin-bottom: 16px;">
-                        <option value="MEDICARE_PREMIUM_INSURANCE">MediCare Premium Insurance (Direct Settlement)</option>
-                        <option value="APPLE_PAY_CARD">Apple Pay / Visa Platinum</option>
-                        <option value="CORPORATE_HEALTH_PASS">Corporate Health Shield Card</option>
+                        <option value="UPI_GPAY_PHONEPE">UPI — Google Pay / PhonePe / Paytm / BHIM</option>
+                        <option value="AYUSHMAN_BHARAT_TPA">Ayushman Bharat / Cashless Health Insurance (TPA)</option>
+                        <option value="RUPAY_CARD_NETBANKING">RuPay Card / Debit & Credit Card / Net Banking</option>
+                        <option value="CORPORATE_HEALTH_PASS">Corporate Health Shield (Direct Settlement)</option>
                     </select>
                     <button class="btn btn-success" style="width: 100%;" onclick="submitModalPayment()">
-                        💳 Process & Settle Consultation Invoice
+                        💳 Process & Settle Consultation Invoice (₹ INR)
                     </button>
                 `;
             }
@@ -2068,10 +2070,10 @@ Ready for inbound patient, doctor, and administrative traffic...
                 facilityName: "MediCare Central Hospital",
                 email: "marcus.vance@medicare.com",
                 phone: "+1-800-VANCE-MD",
-                consultationFee: 160.00
+                consultationFee: 800.00
             });
             const newDocId = docRes.data.id;
-            showToast(`Created physician: ${docName}`, "success");
+            showToast(`Created physician: ${docName} (Fee: ₹800)`, "success");
             await new Promise(r => setTimeout(r, 900));
 
             // Step 3: Add Slot
@@ -2128,17 +2130,17 @@ Ready for inbound patient, doctor, and administrative traffic...
             termLog(`Demo: Completing Appointment #${newApptId} -> Triggering Feign BillingClient...`, "FEIGN");
             const compRes = await api(`/appointments/${newApptId}/complete`, "PUT");
             const invoiceId = compRes.data.invoiceId;
-            showToast(`Consultation completed! Invoice #${invoiceId} generated ($160 Fee + $25 Facility + 5% VAT = $194.25)`, "success");
+            showToast(`Consultation completed! Invoice #${invoiceId} generated (₹800.00 Fee + ₹25.00 Facility + 5% GST = ₹866.25)`, "success");
             await new Promise(r => setTimeout(r, 1000));
 
             // Step 7: Settle Payment
-            termLog(`Demo: Settle Invoice #${invoiceId}...`, "SUCCESS");
+            termLog(`Demo: Settle Invoice #${invoiceId} in Indian Rupees (₹)...`, "SUCCESS");
             await api(`/billing/invoices/${invoiceId}/pay`, "POST", {
-                paymentMethod: "MEDICARE_PREMIUM_INSURANCE",
-                transactionReference: "DEMO-TXN-" + Date.now()
+                paymentMethod: "UPI_PHONEPE",
+                transactionReference: "DEMO-UPI-" + Date.now()
             });
-            showToast(`Invoice #${invoiceId} Settled! Demo Finished Successfully!`, "success");
-            termLog("====== AUTO-PILOT DEMO COMPLETED WITH ZERO ERRORS ======", "SUCCESS");
+            showToast(`Invoice #${invoiceId} Settled in INR (₹)! Demo Finished Successfully!`, "success");
+            termLog("====== AUTO-PILOT DEMO COMPLETED WITH ZERO ERRORS (INR ₹) ======", "SUCCESS");
 
             refreshAll();
         }

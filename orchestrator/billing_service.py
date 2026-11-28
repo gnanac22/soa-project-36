@@ -136,6 +136,7 @@ class BillingHandler(BaseHTTPRequestHandler):
                 "doctorId": row[4], "doctorName": row[5], "facilityId": row[6],
                 "consultationFee": row[7], "facilityCharge": row[8], "discountAmount": row[9],
                 "subtotal": row[10], "taxRate": row[11], "taxAmount": row[12], "totalPayable": row[13],
+                "currency": "INR", "currencySymbol": "₹",
                 "status": row[14], "paymentMethod": row[15], "issuedAt": row[16], "paidAt": row[17]
             })
 
@@ -165,6 +166,7 @@ class BillingHandler(BaseHTTPRequestHandler):
                 "doctorId": row[4], "doctorName": row[5], "facilityId": row[6],
                 "consultationFee": row[7], "facilityCharge": row[8], "discountAmount": row[9],
                 "subtotal": row[10], "taxRate": row[11], "taxAmount": row[12], "totalPayable": row[13],
+                "currency": "INR", "currencySymbol": "₹",
                 "status": row[14], "paymentMethod": row[15], "issuedAt": row[16], "paidAt": row[17]
             })
         else:
@@ -235,6 +237,8 @@ class BillingHandler(BaseHTTPRequestHandler):
                 "taxRate": tax_rate,
                 "taxAmount": tax_amount,
                 "totalPayable": total_payable,
+                "currency": "INR",
+                "currencySymbol": "₹",
                 "status": "UNPAID",
                 "issuedAt": issued_at
             })

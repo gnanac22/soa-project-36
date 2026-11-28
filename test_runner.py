@@ -119,7 +119,7 @@ def run_demonstration():
         print_sub("Created Physician Profile", f"{doctor['name']} (ID: {doc_id})")
         print_sub("Specialization", doctor['specialization'])
         print_sub("Primary Facility", f"{doctor['facilityName']} ({doctor['facilityId']})")
-        print_sub("Consultation Fee", f"${doctor['consultationFee']:.2f}")
+        print_sub("Consultation Fee", f"₹{doctor['consultationFee']:.2f}")
 
         # Add slots across facilities
         _, slot1 = http_req(f"{GATEWAY_URL}/doctors/{doc_id}/slots", method="POST", data={
@@ -176,13 +176,13 @@ def run_demonstration():
 
         # Retrieve Outpatient Consultation Invoice
         _, invoice = http_req(f"{GATEWAY_URL}/billing/invoices/{inv_id}", headers=pat_headers)
-        print("\n  [Consultation Billing Execution Breakdown]")
-        print_sub("Doctor Consultation Fee", f"${invoice['consultationFee']:.2f}")
-        print_sub("Outpatient Facility Charge", f"${invoice['facilityCharge']:.2f}")
-        print_sub("Discount Applied", f"-${invoice['discountAmount']:.2f}")
-        print_sub("Subtotal", f"${invoice['subtotal']:.2f}")
-        print_sub("Tax Amount (5% VAT)", f"+${invoice['taxAmount']:.2f}")
-        print_sub("Total Payable", f"${invoice['totalPayable']:.2f}")
+        print("\n  [Consultation Billing Execution Breakdown (INR ₹)]")
+        print_sub("Doctor Consultation Fee", f"₹{invoice['consultationFee']:.2f}")
+        print_sub("Outpatient Facility Charge", f"₹{invoice['facilityCharge']:.2f}")
+        print_sub("Discount Applied", f"-₹{invoice['discountAmount']:.2f}")
+        print_sub("Subtotal", f"₹{invoice['subtotal']:.2f}")
+        print_sub("Tax Amount (5% GST/VAT)", f"+₹{invoice['taxAmount']:.2f}")
+        print_sub("Total Payable (INR)", f"₹{invoice['totalPayable']:.2f}")
         print_sub("Billing Status", invoice["status"])
 
         # STEP 6: Outpatient Payment Execution
