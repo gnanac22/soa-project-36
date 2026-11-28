@@ -11,41 +11,43 @@
     
     <style>
         :root {
-            --bg-base: #070b14;
-            --bg-surface: #0d1527;
-            --bg-card: rgba(16, 26, 48, 0.75);
-            --bg-card-hover: rgba(22, 36, 66, 0.85);
-            --border-glass: rgba(255, 255, 255, 0.08);
-            --border-glass-glow: rgba(59, 130, 246, 0.35);
+            /* Executive Clinical Light Palette */
+            --bg-base: #f8fafc;
+            --bg-surface: #ffffff;
+            --bg-card: #ffffff;
+            --bg-card-hover: #f1f5f9;
+            --border-glass: #e2e8f0;
+            --border-glass-glow: rgba(2, 132, 199, 0.25);
             
-            --primary: #3b82f6;
-            --primary-glow: rgba(59, 130, 246, 0.4);
-            --primary-gradient: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            --primary: #0284c7;
+            --primary-dark: #0369a1;
+            --primary-glow: rgba(2, 132, 199, 0.2);
+            --primary-gradient: linear-gradient(135deg, #0284c7, #0369a1);
             
-            --accent-emerald: #10b981;
-            --emerald-glow: rgba(16, 185, 129, 0.35);
+            --accent-emerald: #059669;
+            --emerald-glow: rgba(5, 150, 105, 0.2);
             --emerald-gradient: linear-gradient(135deg, #10b981, #059669);
             
-            --accent-purple: #8b5cf6;
-            --purple-gradient: linear-gradient(135deg, #8b5cf6, #6d28d9);
+            --accent-purple: #6366f1;
+            --purple-gradient: linear-gradient(135deg, #6366f1, #4f46e5);
             
-            --accent-gold: #f59e0b;
+            --accent-gold: #d97706;
             --gold-gradient: linear-gradient(135deg, #f59e0b, #d97706);
-            --gold-glow: rgba(245, 158, 11, 0.35);
+            --gold-glow: rgba(217, 119, 6, 0.2);
             
-            --accent-rose: #f43f5e;
+            --accent-rose: #e11d48;
             --rose-gradient: linear-gradient(135deg, #f43f5e, #be123c);
             
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
+            --text-main: #0f172a;
+            --text-muted: #475569;
             --text-subtle: #64748b;
             
             --radius-sm: 8px;
-            --radius-md: 14px;
-            --radius-lg: 20px;
-            --radius-xl: 28px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --radius-xl: 20px;
             
-            --transition: all 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
         * {
@@ -64,24 +66,24 @@
             position: relative;
         }
 
-        /* Ambient Glowing Background Orbs */
+        /* Ambient Pastel Background Splashes */
         .ambient-glow {
             position: fixed;
             border-radius: 50%;
             filter: blur(140px);
             pointer-events: none;
             z-index: 0;
-            opacity: 0.45;
+            opacity: 0.65;
             animation: floatOrb 18s ease-in-out infinite alternate;
         }
-        .orb-1 { width: 500px; height: 500px; background: #1e3a8a; top: -100px; left: -100px; }
-        .orb-2 { width: 450px; height: 450px; background: #064e3b; bottom: 100px; right: -80px; animation-delay: -6s; }
-        .orb-3 { width: 380px; height: 380px; background: #4c1d95; top: 40%; left: 35%; animation-delay: -12s; }
+        .orb-1 { width: 550px; height: 550px; background: #e0f2fe; top: -100px; left: -100px; }
+        .orb-2 { width: 500px; height: 500px; background: #ecfdf5; bottom: 80px; right: -80px; animation-delay: -6s; }
+        .orb-3 { width: 420px; height: 420px; background: #fef3c7; top: 35%; left: 35%; animation-delay: -12s; opacity: 0.5; }
 
         @keyframes floatOrb {
             0% { transform: translate(0, 0) scale(1); }
-            50% { transform: translate(60px, 40px) scale(1.08); }
-            100% { transform: translate(-40px, 70px) scale(0.95); }
+            50% { transform: translate(50px, 30px) scale(1.05); }
+            100% { transform: translate(-30px, 50px) scale(0.98); }
         }
 
         /* App Container */
@@ -93,18 +95,17 @@
             padding: 24px 32px 80px 32px;
         }
 
-        /* Top Luxury Navbar */
+        /* Top Executive Clean Navbar */
         header.luxury-nav {
-            background: rgba(13, 21, 39, 0.7);
-            backdrop-filter: blur(24px);
-            -webkit-backdrop-filter: blur(24px);
-            border: 1px solid var(--border-glass);
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-top: 4px solid var(--primary);
             border-radius: var(--radius-xl);
             padding: 16px 28px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            box-shadow: 0 20px 40px -15px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.1);
+            box-shadow: 0 4px 12px -2px rgba(0,0,0,0.05);
             margin-bottom: 24px;
         }
 
@@ -118,12 +119,12 @@
             width: 48px;
             height: 48px;
             border-radius: var(--radius-md);
-            background: linear-gradient(135deg, #2563eb, #06b6d4);
+            background: linear-gradient(135deg, #0284c7, #0d9488);
             display: flex;
             align-items: center;
             justify-content: center;
             font-size: 24px;
-            box-shadow: 0 10px 25px -5px rgba(37, 99, 235, 0.5);
+            box-shadow: 0 8px 18px -4px rgba(2, 132, 199, 0.4);
             position: relative;
             overflow: hidden;
         }
@@ -131,7 +132,7 @@
             content: '';
             position: absolute;
             inset: 0;
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.25), transparent);
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent);
             animation: lightShimmer 3.5s infinite;
         }
 
@@ -145,9 +146,7 @@
             font-size: 20px;
             font-weight: 800;
             letter-spacing: -0.5px;
-            background: linear-gradient(135deg, #ffffff 40%, #94a3b8);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+            color: #0f172a;
             display: flex;
             align-items: center;
             gap: 8px;
@@ -166,9 +165,9 @@
         }
 
         .nav-pill-btn {
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid var(--border-glass);
-            color: var(--text-main);
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            color: #334155;
             padding: 8px 16px;
             border-radius: var(--radius-lg);
             font-size: 13px;
@@ -181,13 +180,14 @@
             text-decoration: none;
         }
         .nav-pill-btn:hover {
-            background: rgba(255, 255, 255, 0.12);
-            border-color: var(--border-glass-glow);
+            background: #f1f5f9;
+            border-color: #cbd5e1;
+            color: #0f172a;
             transform: translateY(-2px);
         }
 
         .btn-autopilot {
-            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            background: linear-gradient(135deg, #0284c7, #6366f1);
             color: white;
             border: none;
             padding: 9px 20px;
@@ -195,29 +195,28 @@
             font-size: 13px;
             font-weight: 700;
             cursor: pointer;
-            box-shadow: 0 8px 20px -4px rgba(59, 130, 246, 0.5);
+            box-shadow: 0 4px 14px rgba(2, 132, 199, 0.35);
             transition: var(--transition);
             display: flex;
             align-items: center;
             gap: 8px;
         }
         .btn-autopilot:hover {
-            box-shadow: 0 12px 28px -4px rgba(139, 92, 246, 0.6);
-            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 8px 20px rgba(99, 102, 241, 0.45);
+            transform: translateY(-2px);
         }
 
         /* Session Switcher Hero Bar */
         .session-hero-bar {
-            background: rgba(16, 26, 48, 0.65);
-            backdrop-filter: blur(20px);
-            border: 1px solid var(--border-glass);
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
             border-radius: var(--radius-xl);
             padding: 18px 24px;
             display: flex;
             justify-content: space-between;
             align-items: center;
             margin-bottom: 24px;
-            box-shadow: 0 10px 30px -10px rgba(0,0,0,0.4);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.03);
         }
 
         .user-identity {
@@ -230,17 +229,17 @@
             width: 44px;
             height: 44px;
             border-radius: 50%;
-            background: #1e293b;
+            background: #f1f5f9;
             display: flex;
             align-items: center;
             justify-content: center;
             font-size: 20px;
-            border: 2px solid rgba(255, 255, 255, 0.1);
+            border: 2px solid #e2e8f0;
             position: relative;
         }
-        .avatar-glow.ADMIN { border-color: var(--accent-gold); box-shadow: 0 0 15px var(--gold-glow); }
-        .avatar-glow.DOCTOR { border-color: var(--primary); box-shadow: 0 0 15px var(--primary-glow); }
-        .avatar-glow.PATIENT { border-color: var(--accent-emerald); box-shadow: 0 0 15px var(--emerald-glow); }
+        .avatar-glow.ADMIN { border-color: #f59e0b; background: #fffbeb; box-shadow: 0 0 12px rgba(245, 158, 11, 0.25); }
+        .avatar-glow.DOCTOR { border-color: #0284c7; background: #f0f9ff; box-shadow: 0 0 12px rgba(2, 132, 199, 0.25); }
+        .avatar-glow.PATIENT { border-color: #10b981; background: #ecfdf5; box-shadow: 0 0 12px rgba(16, 185, 129, 0.25); }
 
         .identity-meta h3 {
             font-size: 15px;
@@ -260,10 +259,10 @@
             display: flex;
             align-items: center;
             gap: 8px;
-            background: rgba(7, 11, 20, 0.5);
+            background: #f8fafc;
             padding: 6px;
             border-radius: var(--radius-lg);
-            border: 1px solid var(--border-glass);
+            border: 1px solid #e2e8f0;
         }
 
         .role-chip {
@@ -274,30 +273,33 @@
             cursor: pointer;
             border: 1px solid transparent;
             background: transparent;
-            color: var(--text-muted);
+            color: #64748b;
             transition: var(--transition);
             display: flex;
             align-items: center;
             gap: 6px;
         }
         .role-chip:hover {
-            color: var(--text-main);
-            background: rgba(255, 255, 255, 0.05);
+            color: #0f172a;
+            background: #f1f5f9;
         }
         .role-chip.active.ADMIN {
-            background: var(--gold-gradient);
-            color: #000;
-            box-shadow: 0 6px 16px -2px var(--gold-glow);
+            background: #fef3c7;
+            color: #92400e;
+            border-color: #f59e0b;
+            box-shadow: 0 2px 6px rgba(245, 158, 11, 0.2);
         }
         .role-chip.active.DOCTOR {
-            background: var(--primary-gradient);
-            color: #fff;
-            box-shadow: 0 6px 16px -2px var(--primary-glow);
+            background: #e0f2fe;
+            color: #0369a1;
+            border-color: #0284c7;
+            box-shadow: 0 2px 6px rgba(2, 132, 199, 0.2);
         }
         .role-chip.active.PATIENT {
-            background: var(--emerald-gradient);
-            color: #fff;
-            box-shadow: 0 6px 16px -2px var(--emerald-glow);
+            background: #d1fae5;
+            color: #065f46;
+            border-color: #10b981;
+            box-shadow: 0 2px 6px rgba(16, 185, 129, 0.2);
         }
 
         /* Master Tabs Bar */
@@ -310,11 +312,11 @@
         }
 
         .tab-btn {
-            background: rgba(16, 26, 48, 0.5);
-            border: 1px solid var(--border-glass);
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
             border-radius: var(--radius-lg);
             padding: 12px 22px;
-            color: var(--text-muted);
+            color: #64748b;
             font-size: 14px;
             font-weight: 700;
             cursor: pointer;
@@ -323,17 +325,18 @@
             gap: 10px;
             transition: var(--transition);
             white-space: nowrap;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.04);
         }
         .tab-btn:hover {
-            background: var(--bg-card-hover);
-            color: var(--text-main);
-            border-color: rgba(255, 255, 255, 0.15);
+            background: #f8fafc;
+            color: #0f172a;
+            border-color: #cbd5e1;
         }
         .tab-btn.active {
-            background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(139, 92, 246, 0.15));
-            border-color: var(--primary);
-            color: #ffffff;
-            box-shadow: 0 8px 24px -6px rgba(59, 130, 246, 0.4);
+            background: #f0f9ff;
+            border-color: #0284c7;
+            color: #0369a1;
+            box-shadow: 0 2px 8px rgba(2, 132, 199, 0.15);
         }
 
         /* Glass Cards & Layout Grid */
@@ -345,20 +348,18 @@
         }
 
         .glass-card {
-            background: var(--bg-card);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border: 1px solid var(--border-glass);
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
             border-radius: var(--radius-xl);
             padding: 24px;
-            box-shadow: 0 16px 36px -10px rgba(0,0,0,0.4);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.03);
             position: relative;
-            overflow: hidden;
             transition: var(--transition);
         }
         .glass-card:hover {
-            border-color: rgba(255, 255, 255, 0.14);
-            transform: translateY(-3px);
+            border-color: #cbd5e1;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -4px rgba(0, 0, 0, 0.04);
+            transform: translateY(-2px);
         }
 
         .stat-card {
@@ -383,16 +384,16 @@
             justify-content: center;
             font-size: 20px;
         }
-        .stat-icon.blue { background: rgba(59, 130, 246, 0.15); color: #60a5fa; border: 1px solid rgba(59, 130, 246, 0.3); }
-        .stat-icon.green { background: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.3); }
-        .stat-icon.purple { background: rgba(139, 92, 246, 0.15); color: #c084fc; border: 1px solid rgba(139, 92, 246, 0.3); }
-        .stat-icon.gold { background: rgba(245, 158, 11, 0.15); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.3); }
+        .stat-icon.blue { background: #e0f2fe; color: #0284c7; border: 1px solid #bae6fd; }
+        .stat-icon.green { background: #ecfdf5; color: #059669; border: 1px solid #a7f3d0; }
+        .stat-icon.purple { background: #eff6ff; color: #4f46e5; border: 1px solid #c7d2fe; }
+        .stat-icon.gold { background: #fffbeb; color: #d97706; border: 1px solid #fde68a; }
 
         .stat-val {
             font-family: 'Outfit', sans-serif;
             font-size: 32px;
             font-weight: 800;
-            color: #ffffff;
+            color: #0f172a;
             line-height: 1.1;
             margin-bottom: 6px;
         }
@@ -434,32 +435,32 @@
 
         .form-control {
             width: 100%;
-            background: rgba(7, 11, 20, 0.6);
-            border: 1px solid var(--border-glass);
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
             border-radius: var(--radius-md);
-            padding: 12px 14px;
+            padding: 11px 14px;
             font-size: 14px;
-            color: var(--text-main);
+            color: #0f172a;
             transition: var(--transition);
         }
         .form-control:focus {
             outline: none;
-            border-color: var(--primary);
-            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.25);
-            background: rgba(7, 11, 20, 0.9);
+            border-color: #0284c7;
+            box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+            background: #ffffff;
         }
         select.form-control {
             cursor: pointer;
         }
         select.form-control option {
-            background: #0d1527;
-            color: white;
+            background: #ffffff;
+            color: #0f172a;
         }
 
         /* Action Buttons */
         .btn {
             border: none;
-            padding: 12px 20px;
+            padding: 11px 20px;
             border-radius: var(--radius-md);
             font-size: 14px;
             font-weight: 700;
@@ -474,28 +475,28 @@
         .btn-primary {
             background: var(--primary-gradient);
             color: white;
-            box-shadow: 0 6px 20px -3px var(--primary-glow);
+            box-shadow: 0 2px 8px rgba(2, 132, 199, 0.25);
         }
         .btn-primary:hover {
-            box-shadow: 0 10px 28px -3px rgba(59, 130, 246, 0.6);
+            box-shadow: 0 4px 12px rgba(2, 132, 199, 0.4);
             transform: translateY(-2px);
         }
         .btn-admin {
             background: var(--gold-gradient);
-            color: #000;
-            box-shadow: 0 6px 20px -3px var(--gold-glow);
+            color: white;
+            box-shadow: 0 2px 8px rgba(217, 119, 6, 0.25);
         }
         .btn-admin:hover {
-            box-shadow: 0 10px 28px -3px rgba(245, 158, 11, 0.6);
+            box-shadow: 0 4px 12px rgba(217, 119, 6, 0.4);
             transform: translateY(-2px);
         }
         .btn-success {
             background: var(--emerald-gradient);
             color: white;
-            box-shadow: 0 6px 20px -3px var(--emerald-glow);
+            box-shadow: 0 2px 8px rgba(16, 185, 129, 0.25);
         }
         .btn-success:hover {
-            box-shadow: 0 10px 28px -3px rgba(16, 185, 129, 0.6);
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4);
             transform: translateY(-2px);
         }
         .btn-danger {
@@ -511,6 +512,7 @@
         .table-responsive {
             overflow-x: auto;
             border-radius: var(--radius-md);
+            border: 1px solid #e2e8f0;
         }
         table.luxury-table {
             width: 100%;
@@ -519,24 +521,25 @@
             font-size: 13.5px;
         }
         table.luxury-table th {
-            background: rgba(7, 11, 20, 0.75);
-            color: var(--text-muted);
+            background: #f8fafc;
+            color: #475569;
             font-weight: 700;
             text-transform: uppercase;
             font-size: 11px;
             letter-spacing: 0.8px;
             padding: 14px 16px;
             text-align: left;
-            border-bottom: 1px solid var(--border-glass);
+            border-bottom: 1px solid #e2e8f0;
         }
         table.luxury-table td {
             padding: 16px;
-            border-bottom: 1px solid var(--border-glass);
-            color: var(--text-main);
+            border-bottom: 1px solid #e2e8f0;
+            color: #0f172a;
             vertical-align: middle;
+            background: #ffffff;
         }
         table.luxury-table tr:hover td {
-            background: rgba(255, 255, 255, 0.03);
+            background: #f8fafc;
         }
 
         /* Status Badges */
@@ -551,30 +554,29 @@
             letter-spacing: 0.3px;
         }
         .badge.UP, .badge.CONFIRMED, .badge.PAID, .badge.AVAILABLE {
-            background: rgba(16, 185, 129, 0.15);
-            color: #34d399;
-            border: 1px solid rgba(16, 185, 129, 0.3);
+            background: #ecfdf5;
+            color: #065f46;
+            border: 1px solid #a7f3d0;
         }
         .badge.COMPLETED {
-            background: rgba(139, 92, 246, 0.15);
-            color: #c084fc;
-            border: 1px solid rgba(139, 92, 246, 0.3);
+            background: #eff6ff;
+            color: #1e40af;
+            border: 1px solid #bfdbfe;
         }
         .badge.UNPAID, .badge.BOOKED {
-            background: rgba(245, 158, 11, 0.15);
-            color: #fbbf24;
-            border: 1px solid rgba(245, 158, 11, 0.3);
+            background: #fffbeb;
+            color: #92400e;
+            border: 1px solid #fde68a;
         }
         .badge.CANCELLED {
-            background: rgba(244, 63, 94, 0.15);
-            color: #fb7185;
-            border: 1px solid rgba(244, 63, 94, 0.3);
+            background: #fef2f2;
+            color: #991b1b;
+            border: 1px solid #fecaca;
         }
         .badge.ADMIN {
-            background: rgba(245, 158, 11, 0.2);
-            color: #fde047;
-            border: 1px solid #facc15;
-            box-shadow: 0 0 10px rgba(250, 204, 21, 0.2);
+            background: #fef3c7;
+            color: #92400e;
+            border: 1px solid #f59e0b;
         }
 
         /* Radar Pulse Animation for Eureka Status */
@@ -614,8 +616,8 @@
             margin-top: 14px;
         }
         .eureka-node-card {
-            background: rgba(7, 11, 20, 0.6);
-            border: 1px solid var(--border-glass);
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
             border-radius: var(--radius-md);
             padding: 14px;
             display: flex;
@@ -624,28 +626,29 @@
             transition: var(--transition);
         }
         .eureka-node-card:hover {
-            border-color: var(--primary);
-            background: rgba(13, 21, 39, 0.8);
+            border-color: #0284c7;
+            background: #ffffff;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.04);
             transform: translateY(-2px);
         }
         .node-info h4 {
             font-size: 13px;
             font-weight: 700;
-            color: var(--text-main);
+            color: #0f172a;
         }
         .node-info p {
             font-size: 11px;
-            color: var(--text-muted);
+            color: #64748b;
             font-family: 'JetBrains Mono', monospace;
         }
 
         /* Real-time Activity Terminal */
         .terminal-container {
-            background: #050811;
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: #0f172a;
+            border: 1px solid #1e293b;
             border-radius: var(--radius-xl);
-            padding: 18px 20px;
-            box-shadow: inset 0 2px 8px rgba(0,0,0,0.8);
+            padding: 20px 22px;
+            box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.25);
         }
         .terminal-header {
             display: flex;
@@ -653,7 +656,7 @@
             align-items: center;
             margin-bottom: 12px;
             padding-bottom: 8px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
         }
         .terminal-dots {
             display: flex;
@@ -674,61 +677,6 @@
             line-height: 1.6;
         }
 
-        /* Doctor Specialist Cards in Patient Studio */
-        .doctor-cards-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 18px;
-            margin-top: 14px;
-        }
-        .doc-card {
-            background: rgba(13, 21, 39, 0.8);
-            border: 1px solid var(--border-glass);
-            border-radius: var(--radius-lg);
-            padding: 20px;
-            transition: var(--transition);
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-        }
-        .doc-card:hover {
-            border-color: var(--primary);
-            box-shadow: 0 12px 30px -8px var(--primary-glow);
-            transform: translateY(-4px);
-        }
-        .doc-header {
-            display: flex;
-            gap: 14px;
-            align-items: center;
-            margin-bottom: 12px;
-        }
-        .doc-avatar {
-            width: 48px;
-            height: 48px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, #1e3a8a, #3b82f6);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 22px;
-        }
-        .doc-name {
-            font-size: 15px;
-            font-weight: 700;
-            color: white;
-        }
-        .doc-spec {
-            font-size: 12px;
-            color: #60a5fa;
-            font-weight: 600;
-        }
-        .doc-fee-tag {
-            font-size: 18px;
-            font-weight: 800;
-            color: #34d399;
-            font-family: 'Outfit', sans-serif;
-        }
-
         /* Toast Notifications */
         .toast-container {
             position: fixed;
@@ -742,13 +690,12 @@
         }
         .toast {
             pointer-events: auto;
-            background: rgba(13, 21, 39, 0.95);
-            backdrop-filter: blur(20px);
-            border: 1px solid var(--border-glass-glow);
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
             border-radius: var(--radius-md);
             padding: 16px 20px;
-            color: white;
-            box-shadow: 0 20px 40px -10px rgba(0,0,0,0.7);
+            color: #0f172a;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
             display: flex;
             align-items: center;
             gap: 12px;
@@ -769,8 +716,8 @@
         .modal-backdrop {
             position: fixed;
             inset: 0;
-            background: rgba(0, 0, 0, 0.75);
-            backdrop-filter: blur(12px);
+            background: rgba(15, 23, 42, 0.45);
+            backdrop-filter: blur(8px);
             z-index: 999;
             display: none;
             align-items: center;
@@ -788,7 +735,8 @@
             border-radius: var(--radius-xl);
             width: 100%;
             max-width: 520px;
-            box-shadow: 0 25px 60px -15px rgba(0,0,0,0.9);
+            box-shadow: 0 20px 45px -10px rgba(0,0,0,0.15);
+            border: 1px solid #e2e8f0;
             position: relative;
             overflow: hidden;
             animation: modalPop 0.3s cubic-bezier(0.16, 1, 0.3, 1);
@@ -799,7 +747,7 @@
         }
 
         .receipt-header {
-            background: #0f172a;
+            background: #0284c7;
             color: white;
             padding: 24px;
             display: flex;
@@ -814,8 +762,8 @@
             position: absolute;
             top: 130px;
             right: 40px;
-            border: 4px dashed #16a34a;
-            color: #16a34a;
+            border: 4px dashed #059669;
+            color: #059669;
             font-size: 26px;
             font-weight: 900;
             text-transform: uppercase;
@@ -835,10 +783,10 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            background: rgba(7, 11, 20, 0.65);
+            background: #f8fafc;
             border-radius: var(--radius-lg);
             padding: 18px 24px;
-            border: 1px solid var(--border-glass);
+            border: 1px solid #e2e8f0;
             margin-top: 16px;
         }
         .soa-node {
@@ -847,6 +795,7 @@
             align-items: center;
             gap: 6px;
             text-align: center;
+            color: #0f172a;
         }
         .soa-icon {
             width: 46px;
@@ -856,11 +805,12 @@
             align-items: center;
             justify-content: center;
             font-size: 20px;
-            background: rgba(59, 130, 246, 0.2);
-            border: 1px solid var(--primary);
+            background: #ffffff;
+            border: 1px solid #0284c7;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
         }
         .soa-arrow {
-            color: var(--primary);
+            color: #0284c7;
             font-size: 20px;
             animation: arrowPulse 1.8s infinite;
         }
@@ -885,7 +835,7 @@
 </head>
 <body>
 
-    <!-- Ambient Glowing Background Orbs -->
+    <!-- Ambient Subtle Background Splashes -->
     <div class="ambient-glow orb-1"></div>
     <div class="ambient-glow orb-2"></div>
     <div class="ambient-glow orb-3"></div>
@@ -912,7 +862,7 @@
                 <a href="http://localhost:8761" target="_blank" class="nav-pill-btn">
                     <span>🌐</span> Eureka Registry (8761)
                 </a>
-                <button onclick="openRubricsModal()" class="nav-pill-btn" style="border-color: rgba(245, 158, 11, 0.4); color: #fde047;">
+                <button onclick="openRubricsModal()" class="nav-pill-btn" style="border-color: #f59e0b; color: #b45309; background: #fffbeb;">
                     <span>🏆</span> Review 1 Rubrics (50/50)
                 </button>
             </div>
@@ -1009,7 +959,7 @@
                     </div>
                     <div>
                         <div class="stat-val" id="statInvoiceCount">0</div>
-                        <p class="stat-label">Orchestrated with 5% VAT</p>
+                        <p class="stat-label">Automated 5% GST in Rupees (₹)</p>
                     </div>
                 </div>
             </div>
@@ -1018,7 +968,7 @@
             <div class="glass-card" style="margin-bottom: 24px;">
                 <div style="display: flex; justify-content: space-between; align-items: center;">
                     <div>
-                        <h3 style="font-size: 16px; font-weight: 700; color: white;">🚀 Synchronous Inter-Service Feign Communication Flow</h3>
+                        <h3 style="font-size: 16px; font-weight: 700; color: #0f172a;">🚀 Synchronous Inter-Service Feign Communication Flow</h3>
                         <p style="font-size: 13px; color: var(--text-muted);">Demonstrates decoupled microservice orchestration during booking lifecycle</p>
                     </div>
                     <span class="badge UP">
@@ -1029,34 +979,34 @@
 
                 <div class="soa-pipeline">
                     <div class="soa-node">
-                        <div class="soa-icon" style="border-color: #38bdf8; background: rgba(56, 189, 248, 0.15);">🌐</div>
+                        <div class="soa-icon" style="border-color: #0284c7; background: #e0f2fe;">🌐</div>
                         <strong style="font-size: 13px;">API Gateway</strong>
                         <span style="font-size: 11px; color: var(--text-muted);">Port 8080 (Auth Filter)</span>
                     </div>
                     <div class="soa-arrow">&rarr;</div>
                     <div class="soa-node">
-                        <div class="soa-icon" style="border-color: #10b981; background: rgba(16, 185, 129, 0.15);">📅</div>
+                        <div class="soa-icon" style="border-color: #059669; background: #ecfdf5;">📅</div>
                         <strong style="font-size: 13px;">Appointment Service</strong>
                         <span style="font-size: 11px; color: var(--text-muted);">Port 8083 (Orchestrator)</span>
                     </div>
                     <div class="soa-arrow">&rarr;</div>
                     <div class="soa-node">
-                        <div class="soa-icon" style="border-color: #3b82f6; background: rgba(59, 130, 246, 0.15);">👨‍⚕️</div>
+                        <div class="soa-icon" style="border-color: #0284c7; background: #e0f2fe;">👨‍⚕️</div>
                         <strong style="font-size: 13px;">Doctor Service</strong>
                         <span style="font-size: 11px; color: var(--text-muted);">Port 8082 (Slot Lock/Free)</span>
                     </div>
                     <div class="soa-arrow">&rarr;</div>
                     <div class="soa-node">
-                        <div class="soa-icon" style="border-color: #f59e0b; background: rgba(245, 158, 11, 0.15);">💳</div>
+                        <div class="soa-icon" style="border-color: #d97706; background: #fffbeb;">💳</div>
                         <strong style="font-size: 13px;">Billing Service</strong>
-                        <span style="font-size: 11px; color: var(--text-muted);">Port 8084 (Fee + 5% VAT)</span>
+                        <span style="font-size: 11px; color: var(--text-muted);">Port 8084 (Fee + 5% GST ₹)</span>
                     </div>
                 </div>
             </div>
 
             <!-- Eureka Service Instances Grid -->
             <div class="glass-card">
-                <h3 style="font-size: 16px; font-weight: 700; color: white; margin-bottom: 8px;">🌐 Registered Microservice Nodes in Netflix Eureka</h3>
+                <h3 style="font-size: 16px; font-weight: 700; color: #0f172a; margin-bottom: 8px;">🌐 Registered Microservice Nodes in Netflix Eureka</h3>
                 <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 16px;">Each node synchronizes with heartbeat renewals and provides dedicated API landing endpoints</p>
                 
                 <div class="eureka-nodes-grid" id="eurekaGrid">
@@ -1103,10 +1053,10 @@
         <!-- TAB 2: ADMIN COMMAND CENTER -->
         <!-- ============================================================== -->
         <section id="tab-admin" class="tab-content" style="display: none;">
-            <div class="glass-card" style="margin-bottom: 24px; border-color: rgba(245, 158, 11, 0.3);">
+            <div class="glass-card" style="margin-bottom: 24px; border-color: #fde68a; background: #fffdf5;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
                     <div>
-                        <h2 style="font-size: 18px; font-weight: 800; color: #fde047; display: flex; align-items: center; gap: 8px;">
+                        <h2 style="font-size: 18px; font-weight: 800; color: #b45309; display: flex; align-items: center; gap: 8px;">
                             👑 Administrator Control Panel — Physician & Schedule Governance
                         </h2>
                         <p style="font-size: 13px; color: var(--text-muted);">
@@ -1148,7 +1098,7 @@
                         </div>
                         <div class="form-group">
                             <label class="form-label">Contact Phone</label>
-                            <input type="text" id="admDocPhone" class="form-control" placeholder="+1-800-CARTER-MD">
+                            <input type="text" id="admDocPhone" class="form-control" placeholder="+91-98765-43210">
                         </div>
                         <div class="form-group">
                             <label class="form-label">Consultation Fee (₹ INR)</label>
@@ -1166,7 +1116,7 @@
 
             <!-- Existing Doctors Table in Admin View -->
             <div class="glass-card">
-                <h3 style="font-size: 16px; font-weight: 700; color: white; margin-bottom: 16px;">👨‍⚕️ Physician Directory & Management</h3>
+                <h3 style="font-size: 16px; font-weight: 700; color: #0f172a; margin-bottom: 16px;">👨‍⚕️ Physician Directory & Management</h3>
                 <div class="table-responsive">
                     <table class="luxury-table" id="adminDoctorsTable">
                         <thead>
@@ -1195,7 +1145,7 @@
             <div class="layout-split">
                 <!-- Slot Allocation Form -->
                 <div class="glass-card">
-                    <h3 style="font-size: 16px; font-weight: 700; color: white; margin-bottom: 6px;">📅 Time-Slot Availability Allocation</h3>
+                    <h3 style="font-size: 16px; font-weight: 700; color: #0f172a; margin-bottom: 6px;">📅 Time-Slot Availability Allocation</h3>
                     <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 16px;">Allocate consultation slots across hospitals to avoid scheduling conflicts</p>
 
                     <form id="slotAllocationForm" onsubmit="handleAllocateSlot(event)">
@@ -1238,7 +1188,7 @@
 
                 <!-- Doctor's Schedule Overview -->
                 <div class="glass-card">
-                    <h3 style="font-size: 16px; font-weight: 700; color: white; margin-bottom: 6px;">🩺 Real-Time Physician Timetable</h3>
+                    <h3 style="font-size: 16px; font-weight: 700; color: #0f172a; margin-bottom: 6px;">🩺 Real-Time Physician Timetable</h3>
                     <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 16px;">Active consultation slots across clinical departments</p>
                     <div id="doctorScheduleList" style="display: flex; flex-direction: column; gap: 10px; max-height: 380px; overflow-y: auto;">
                         <p style="color: var(--text-muted); font-size: 13px;">Select a physician to view their slot allocations.</p>
@@ -1254,7 +1204,7 @@
             <div class="layout-split">
                 <!-- Booking Wizard -->
                 <div class="glass-card">
-                    <h3 style="font-size: 16px; font-weight: 700; color: white; margin-bottom: 6px;">📝 Book Outpatient Consultation</h3>
+                    <h3 style="font-size: 16px; font-weight: 700; color: #0f172a; margin-bottom: 6px;">📝 Book Outpatient Consultation</h3>
                     <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 16px;">Automated slot locking prevents double bookings</p>
 
                     <form id="patientBookingForm" onsubmit="handlePatientBooking(event)">
@@ -1281,7 +1231,7 @@
 
                 <!-- Conflict Elimination Guard Info -->
                 <div class="glass-card">
-                    <h3 style="font-size: 16px; font-weight: 700; color: white; margin-bottom: 8px;">🛡️ Conflict Elimination Architecture</h3>
+                    <h3 style="font-size: 16px; font-weight: 700; color: #0f172a; margin-bottom: 8px;">🛡️ Conflict Elimination Architecture</h3>
                     <p style="font-size: 13px; color: var(--text-muted); line-height: 1.6; margin-bottom: 14px;">
                         The Appointment Service eliminates scheduling conflicts using a two-level guard:
                     </p>
@@ -1295,7 +1245,7 @@
 
             <!-- Active Appointments Table -->
             <div class="glass-card" style="margin-top: 24px;">
-                <h3 style="font-size: 16px; font-weight: 700; color: white; margin-bottom: 16px;">📋 My Outpatient Consultations & Appointment Lifecycle</h3>
+                <h3 style="font-size: 16px; font-weight: 700; color: #0f172a; margin-bottom: 16px;">📋 My Outpatient Consultations & Appointment Lifecycle</h3>
                 <div class="table-responsive">
                     <table class="luxury-table" id="appointmentsTable">
                         <thead>
@@ -1324,7 +1274,7 @@
             <div class="glass-card" style="margin-bottom: 24px;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
                     <div>
-                        <h2 style="font-size: 18px; font-weight: 800; color: white;">💳 Outpatient Consultation Billing & Automated GST Calculation (₹ INR)</h2>
+                        <h2 style="font-size: 18px; font-weight: 800; color: #0f172a;">💳 Outpatient Consultation Billing & Automated GST Calculation (₹ INR)</h2>
                         <p style="font-size: 13px; color: var(--text-muted);">
                             Formula: <code>Total = Consultation Fee (₹) + Facility Surcharge (₹25.00) + 5% GST</code>
                         </p>
@@ -1366,10 +1316,10 @@
                         <span class="tdot yellow"></span>
                         <span class="tdot green"></span>
                     </div>
-                    <span style="font-size: 12px; font-weight: 700; color: var(--text-muted); font-family: 'JetBrains Mono', monospace;">
+                    <span style="font-size: 12px; font-weight: 700; color: #94a3b8; font-family: 'JetBrains Mono', monospace;">
                         MEDICARE_API_GATEWAY_STREAM // LIVE
                     </span>
-                    <button onclick="clearTerminal()" style="background: transparent; border: 1px solid rgba(255,255,255,0.2); color: var(--text-muted); padding: 4px 10px; border-radius: 6px; font-size: 11px; cursor: pointer;">
+                    <button onclick="clearTerminal()" style="background: transparent; border: 1px solid rgba(255,255,255,0.2); color: #94a3b8; padding: 4px 10px; border-radius: 6px; font-size: 11px; cursor: pointer;">
                         Clear Output
                     </button>
                 </div>
@@ -1391,7 +1341,7 @@ Ready for inbound patient, doctor, and administrative traffic...
             <div class="receipt-header">
                 <div>
                     <h3 style="font-size: 18px; font-weight: 800;">MEDICARE HEALTH ALLIANCES INDIA</h3>
-                    <p style="font-size: 12px; color: #94a3b8;">Official Outpatient Consultation Tax Invoice (₹ INR)</p>
+                    <p style="font-size: 12px; color: #e0f2fe;">Official Outpatient Consultation Tax Invoice (₹ INR)</p>
                 </div>
                 <button onclick="closeReceiptModal()" style="background: transparent; border: none; color: white; font-size: 20px; cursor: pointer;">&times;</button>
             </div>
@@ -1403,7 +1353,7 @@ Ready for inbound patient, doctor, and administrative traffic...
                     </div>
                     <div style="text-align: right;">
                         <span id="rcptDate" style="color: #64748b;">Date: 2026-11-28</span><br>
-                        <span id="rcptFacility" style="color: #2563eb; font-weight: 600;">MediCare Central</span>
+                        <span id="rcptFacility" style="color: #0284c7; font-weight: 600;">MediCare Central</span>
                     </div>
                 </div>
 
@@ -1422,7 +1372,7 @@ Ready for inbound patient, doctor, and administrative traffic...
                     </div>
                     <div style="display: flex; justify-content: space-between; font-size: 16px; font-weight: 800; color: #0f172a; margin-top: 10px; border-top: 1px solid #e2e8f0; padding-top: 8px;">
                         <span>Total Payable (INR)</span>
-                        <span id="rcptTotalPayable" style="color: #16a34a;">₹866.25</span>
+                        <span id="rcptTotalPayable" style="color: #059669;">₹866.25</span>
                     </div>
                 </div>
 
@@ -1445,31 +1395,31 @@ Ready for inbound patient, doctor, and administrative traffic...
 
     <!-- Review 1 Rubrics Modal -->
     <div class="modal-backdrop" id="rubricsModalBackdrop">
-        <div class="glass-card" style="max-width: 800px; width: 100%; max-height: 85vh; overflow-y: auto;">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
-                <h3 style="font-size: 18px; font-weight: 800; color: #fde047;">🏆 Review 1 Rubrics Compliance — 50 / 50 Marks (Exemplary)</h3>
-                <button onclick="closeRubricsModal()" style="background: transparent; border: none; color: white; font-size: 22px; cursor: pointer;">&times;</button>
+        <div class="glass-card" style="max-width: 800px; width: 100%; max-height: 85vh; overflow-y: auto; background: #ffffff;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; border-bottom: 1px solid #e2e8f0; padding-bottom: 12px;">
+                <h3 style="font-size: 18px; font-weight: 800; color: #0f172a;">🏆 Review 1 Rubrics Compliance — 50 / 50 Marks (Exemplary)</h3>
+                <button onclick="closeRubricsModal()" style="background: transparent; border: none; color: #64748b; font-size: 22px; cursor: pointer;">&times;</button>
             </div>
             <div style="display: flex; flex-direction: column; gap: 14px;">
-                <div style="background: rgba(7, 11, 20, 0.6); padding: 14px; border-radius: 10px; border-left: 4px solid #10b981;">
-                    <strong style="color: #34d399;">Rubric 1: Microservices Design & Service Discovery (10/10)</strong>
-                    <p style="font-size: 12.5px; color: var(--text-muted); margin-top: 4px;">6 decoupled services, Eureka discovery server (8761), heartbeat leases, Spring Cloud Gateway load balancing.</p>
+                <div style="background: #f0fdf4; padding: 14px; border-radius: 10px; border-left: 4px solid #059669; border: 1px solid #dcfce7; border-left-width: 4px;">
+                    <strong style="color: #065f46;">Rubric 1: Microservices Design & Service Discovery (10/10)</strong>
+                    <p style="font-size: 12.5px; color: #475569; margin-top: 4px;">6 decoupled services, Eureka discovery server (8761), heartbeat leases, Spring Cloud Gateway load balancing.</p>
                 </div>
-                <div style="background: rgba(7, 11, 20, 0.6); padding: 14px; border-radius: 10px; border-left: 4px solid #3b82f6;">
-                    <strong style="color: #60a5fa;">Rubric 2: REST API Development & HTTP Methods (10/10)</strong>
-                    <p style="font-size: 12.5px; color: var(--text-muted); margin-top: 4px;">Semantic GET, POST, PUT, DELETE verbs, standard ApiResponse&lt;T&gt; envelopes, GlobalExceptionHandler with status codes 200, 201, 400, 401, 403, 409.</p>
+                <div style="background: #f0f9ff; padding: 14px; border-radius: 10px; border-left: 4px solid #0284c7; border: 1px solid #e0f2fe; border-left-width: 4px;">
+                    <strong style="color: #0369a1;">Rubric 2: REST API Development & HTTP Methods (10/10)</strong>
+                    <p style="font-size: 12.5px; color: #475569; margin-top: 4px;">Semantic GET, POST, PUT, DELETE verbs, standard ApiResponse&lt;T&gt; envelopes, GlobalExceptionHandler with status codes 200, 201, 400, 401, 403, 409.</p>
                 </div>
-                <div style="background: rgba(7, 11, 20, 0.6); padding: 14px; border-radius: 10px; border-left: 4px solid #f59e0b;">
-                    <strong style="color: #fbbf24;">Rubric 3: Security Implementation & Admin RBAC (10/10)</strong>
-                    <p style="font-size: 12.5px; color: var(--text-muted); margin-top: 4px;">HMAC-SHA256 Bearer JWTs, Gateway AuthenticationFilter, strict Admin-only authorization for physician creation and timetable edits.</p>
+                <div style="background: #fffbeb; padding: 14px; border-radius: 10px; border-left: 4px solid #d97706; border: 1px solid #fef3c7; border-left-width: 4px;">
+                    <strong style="color: #92400e;">Rubric 3: Security Implementation & Admin RBAC (10/10)</strong>
+                    <p style="font-size: 12.5px; color: #475569; margin-top: 4px;">HMAC-SHA256 Bearer JWTs, Gateway AuthenticationFilter, strict Admin-only authorization for physician creation and timetable edits.</p>
                 </div>
-                <div style="background: rgba(7, 11, 20, 0.6); padding: 14px; border-radius: 10px; border-left: 4px solid #8b5cf6;">
-                    <strong style="color: #c084fc;">Rubric 4: Database Integration & CRUD Operations (10/10)</strong>
-                    <p style="font-size: 12.5px; color: var(--text-muted); margin-top: 4px;">Spring Data JPA entities, @OneToMany relational mappings, derived query methods, @Transactional concurrency controls preventing double-booking.</p>
+                <div style="background: #faf5ff; padding: 14px; border-radius: 10px; border-left: 4px solid #7c3aed; border: 1px solid #f3e8ff; border-left-width: 4px;">
+                    <strong style="color: #5b21b6;">Rubric 4: Database Integration & CRUD Operations (10/10)</strong>
+                    <p style="font-size: 12.5px; color: #475569; margin-top: 4px;">Spring Data JPA entities, @OneToMany relational mappings, derived query methods, @Transactional concurrency controls preventing double-booking.</p>
                 </div>
-                <div style="background: rgba(7, 11, 20, 0.6); padding: 14px; border-radius: 10px; border-left: 4px solid #ec4899;">
-                    <strong style="color: #f472b6;">Rubric 5: Team Coordination & Code Management (10/10)</strong>
-                    <p style="font-size: 12.5px; color: var(--text-muted); margin-top: 4px;">6 Git feature branches, conventional commits, documented team member role allocations, automated test runner, Postman collection.</p>
+                <div style="background: #fdf2f8; padding: 14px; border-radius: 10px; border-left: 4px solid #db2777; border: 1px solid #fce7f3; border-left-width: 4px;">
+                    <strong style="color: #9d174d;">Rubric 5: Team Coordination & Code Management (10/10)</strong>
+                    <p style="font-size: 12.5px; color: #475569; margin-top: 4px;">6 Git feature branches, conventional commits, documented team member role allocations, automated test runner, Postman collection.</p>
                 </div>
             </div>
         </div>
@@ -1517,7 +1467,7 @@ Ready for inbound patient, doctor, and administrative traffic...
             if (type === "error") icon = "❌";
             if (type === "admin") icon = "👑";
 
-            toast.innerHTML = `<span style="font-size: 18px;">${icon}</span><span style="font-size: 13.5px; font-weight: 600;">${message}</span>`;
+            toast.innerHTML = `<span style="font-size: 18px;">${icon}</span><span style="font-size: 13.5px; font-weight: 600; color: #0f172a;">${message}</span>`;
             container.appendChild(toast);
 
             requestAnimationFrame(() => toast.classList.add("show"));
@@ -1688,7 +1638,7 @@ Ready for inbound patient, doctor, and administrative traffic...
                             <td><span class="badge UP">${d.specialization}</span></td>
                             <td>${d.department}</td>
                             <td>${d.facilityName || d.facilityId}</td>
-                            <td><strong style="color: #34d399;">₹${parseFloat(d.consultationFee).toFixed(2)}</strong></td>
+                            <td><strong style="color: #059669; font-size: 14px;">₹${parseFloat(d.consultationFee).toFixed(2)}</strong></td>
                             <td>
                                 <button onclick="quickAllocateSlotForDoc(${d.id})" class="btn btn-primary" style="padding: 6px 12px; font-size: 11px;">
                                     + Add Slot
@@ -1757,10 +1707,10 @@ Ready for inbound patient, doctor, and administrative traffic...
                 const res = await api(`/doctors/${d.id}/slots`);
                 const slots = (res.status === 200 && Array.isArray(res.data)) ? res.data : [];
                 html += `
-                    <div style="background: rgba(7, 11, 20, 0.6); padding: 12px; border-radius: 10px; border: 1px solid var(--border-glass);">
+                    <div style="background: #f8fafc; padding: 12px; border-radius: 10px; border: 1px solid var(--border-glass);">
                         <div style="display: flex; justify-content: space-between; margin-bottom: 6px;">
-                            <strong style="color: white; font-size: 13.5px;">${d.name}</strong>
-                            <span style="color: #60a5fa; font-size: 12px;">${d.specialization}</span>
+                            <strong style="color: #0f172a; font-size: 13.5px;">${d.name}</strong>
+                            <span style="color: #0284c7; font-size: 12px; font-weight: 600;">${d.specialization}</span>
                         </div>
                         <div style="display: flex; flex-wrap: wrap; gap: 6px;">
                             ${slots.length > 0 ? slots.map(s => `
@@ -1827,7 +1777,7 @@ Ready for inbound patient, doctor, and administrative traffic...
                             <td>₹${inv.consultationFee.toFixed(2)}</td>
                             <td>₹${inv.facilityCharge.toFixed(2)}</td>
                             <td>₹${inv.taxAmount.toFixed(2)}</td>
-                            <td><strong style="color: #34d399; font-size: 15px;">₹${inv.totalPayable.toFixed(2)}</strong></td>
+                            <td><strong style="color: #059669; font-size: 15px;">₹${inv.totalPayable.toFixed(2)}</strong></td>
                             <td><span class="badge ${inv.status}">${inv.status}</span></td>
                             <td>
                                 ${inv.status === 'UNPAID' ? `
@@ -1997,7 +1947,7 @@ Ready for inbound patient, doctor, and administrative traffic...
 
             if (inv.status === "PAID") {
                 stamp.classList.add("stamped");
-                actionBox.innerHTML = `<p style="text-align: center; color: #16a34a; font-weight: 700; font-size: 14px;">✓ Settle via ${inv.paymentMethod || 'Insurance'}</p>`;
+                actionBox.innerHTML = `<p style="text-align: center; color: #059669; font-weight: 700; font-size: 14px;">✓ Settled via ${inv.paymentMethod || 'Insurance'}</p>`;
             } else {
                 stamp.classList.remove("stamped");
                 actionBox.innerHTML = `
@@ -2069,7 +2019,7 @@ Ready for inbound patient, doctor, and administrative traffic...
                 facilityId: "FAC-CENTRAL",
                 facilityName: "MediCare Central Hospital",
                 email: "marcus.vance@medicare.com",
-                phone: "+1-800-VANCE-MD",
+                phone: "+91-98765-11223",
                 consultationFee: 800.00
             });
             const newDocId = docRes.data.id;
