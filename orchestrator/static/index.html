@@ -862,9 +862,6 @@
                 <a href="http://localhost:8761" target="_blank" class="nav-pill-btn">
                     <span>🌐</span> Eureka Registry (8761)
                 </a>
-                <button onclick="openRubricsModal()" class="nav-pill-btn" style="border-color: #f59e0b; color: #b45309; background: #fffbeb;">
-                    <span>🏆</span> Review 1 Rubrics (50/50)
-                </button>
             </div>
         </header>
 
@@ -1418,38 +1415,6 @@ Ready for inbound patient, doctor, and administrative traffic...
                     <button class="btn btn-success" style="width: 100%;" onclick="submitModalPayment()">
                         💳 Process & Settle Consultation Invoice (₹ INR)
                     </button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Review 1 Rubrics Modal -->
-    <div class="modal-backdrop" id="rubricsModalBackdrop">
-        <div class="glass-card" style="max-width: 800px; width: 100%; max-height: 85vh; overflow-y: auto; background: #ffffff;">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; border-bottom: 1px solid #e2e8f0; padding-bottom: 12px;">
-                <h3 style="font-size: 18px; font-weight: 800; color: #0f172a;">🏆 Review 1 Rubrics Compliance — 50 / 50 Marks (Exemplary)</h3>
-                <button onclick="closeRubricsModal()" style="background: transparent; border: none; color: #64748b; font-size: 22px; cursor: pointer;">&times;</button>
-            </div>
-            <div style="display: flex; flex-direction: column; gap: 14px;">
-                <div style="background: #f0fdf4; padding: 14px; border-radius: 10px; border-left: 4px solid #059669; border: 1px solid #dcfce7; border-left-width: 4px;">
-                    <strong style="color: #065f46;">Rubric 1: Microservices Design & Service Discovery (10/10)</strong>
-                    <p style="font-size: 12.5px; color: #475569; margin-top: 4px;">6 decoupled services, Eureka discovery server (8761), heartbeat leases, Spring Cloud Gateway load balancing.</p>
-                </div>
-                <div style="background: #f0f9ff; padding: 14px; border-radius: 10px; border-left: 4px solid #0284c7; border: 1px solid #e0f2fe; border-left-width: 4px;">
-                    <strong style="color: #0369a1;">Rubric 2: REST API Development & HTTP Methods (10/10)</strong>
-                    <p style="font-size: 12.5px; color: #475569; margin-top: 4px;">Semantic GET, POST, PUT, DELETE verbs, standard ApiResponse&lt;T&gt; envelopes, GlobalExceptionHandler with status codes 200, 201, 400, 401, 403, 409.</p>
-                </div>
-                <div style="background: #fffbeb; padding: 14px; border-radius: 10px; border-left: 4px solid #d97706; border: 1px solid #fef3c7; border-left-width: 4px;">
-                    <strong style="color: #92400e;">Rubric 3: Security Implementation & Admin RBAC (10/10)</strong>
-                    <p style="font-size: 12.5px; color: #475569; margin-top: 4px;">HMAC-SHA256 Bearer JWTs, Gateway AuthenticationFilter, strict Admin-only authorization for physician creation and timetable edits.</p>
-                </div>
-                <div style="background: #faf5ff; padding: 14px; border-radius: 10px; border-left: 4px solid #7c3aed; border: 1px solid #f3e8ff; border-left-width: 4px;">
-                    <strong style="color: #5b21b6;">Rubric 4: Database Integration & CRUD Operations (10/10)</strong>
-                    <p style="font-size: 12.5px; color: #475569; margin-top: 4px;">Spring Data JPA entities, @OneToMany relational mappings, derived query methods, @Transactional concurrency controls preventing double-booking.</p>
-                </div>
-                <div style="background: #fdf2f8; padding: 14px; border-radius: 10px; border-left: 4px solid #db2777; border: 1px solid #fce7f3; border-left-width: 4px;">
-                    <strong style="color: #9d174d;">Rubric 5: Team Coordination & Code Management (10/10)</strong>
-                    <p style="font-size: 12.5px; color: #475569; margin-top: 4px;">6 Git feature branches, conventional commits, documented team member role allocations, automated test runner, Postman collection.</p>
                 </div>
             </div>
         </div>
@@ -2213,14 +2178,6 @@ Ready for inbound patient, doctor, and administrative traffic...
                     refreshAll();
                 }, 1200);
             }
-        }
-
-        // Rubrics Modal
-        function openRubricsModal() {
-            document.getElementById("rubricsModalBackdrop").classList.add("open");
-        }
-        function closeRubricsModal() {
-            document.getElementById("rubricsModalBackdrop").classList.remove("open");
         }
 
         // Auto-Pilot Demonstration Orchestrator
