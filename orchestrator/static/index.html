@@ -859,6 +859,9 @@
                 <button class="btn-autopilot" onclick="triggerAutoPilotDemo()">
                     <span>▶</span> Run Interactive Auto-Pilot Demo
                 </button>
+                <button onclick="openJwtModal()" class="nav-pill-btn" style="border-color: #0284c7; color: #0369a1; background: #f0f9ff;">
+                    <span>🔐</span> JWT Token Studio
+                </button>
                 <a href="http://localhost:8761" target="_blank" class="nav-pill-btn">
                     <span>🌐</span> Eureka Registry (8761)
                 </a>
@@ -1416,6 +1419,99 @@ Ready for inbound patient, doctor, and administrative traffic...
                         💳 Process & Settle Consultation Invoice (₹ INR)
                     </button>
                 </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JWT Authentication & Token Generation Studio Modal -->
+    <div class="modal-backdrop" id="jwtModalBackdrop">
+        <div class="glass-card" style="max-width: 860px; width: 100%; max-height: 90vh; overflow-y: auto; background: #ffffff; padding: 28px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; border-bottom: 1px solid #e2e8f0; padding-bottom: 12px;">
+                <div>
+                    <h3 style="font-size: 18px; font-weight: 800; color: #0f172a; display: flex; align-items: center; gap: 8px;">
+                        🔐 JWT Authentication &amp; Token Generation Studio (HS256)
+                    </h3>
+                    <p style="font-size: 12.5px; color: #64748b; margin-top: 2px;">
+                        Live HMAC-SHA256 Bearer Token from <code>AUTH-SERVICE (8081)</code> • Validated by API Gateway <code>AuthenticationFilter</code>
+                    </p>
+                </div>
+                <button onclick="closeJwtModal()" style="background: transparent; border: none; color: #64748b; font-size: 24px; cursor: pointer;">&times;</button>
+            </div>
+
+            <!-- Active Token Inspector -->
+            <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px; margin-bottom: 20px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; flex-wrap: wrap; gap: 8px;">
+                    <span style="font-size: 13px; font-weight: 700; color: #0f172a;">Active Bearer JWT Token (<span id="jwtActiveUserLabel">ADMIN</span>)</span>
+                    <div style="display: flex; gap: 8px;">
+                        <button onclick="verifyJwtLive()" class="btn btn-primary" style="padding: 6px 12px; font-size: 11.5px;">
+                            🔍 Verify Live (/auth/validate)
+                        </button>
+                        <button onclick="copyJwtToken()" class="btn btn-success" style="padding: 6px 12px; font-size: 11.5px;">
+                            📋 Copy Bearer Token
+                        </button>
+                    </div>
+                </div>
+
+                <div id="jwtRawTokenDisplay" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; background: #0f172a; color: #e2e8f0; padding: 12px; border-radius: 8px; word-break: break-all; line-height: 1.5; margin-bottom: 12px;">
+                    Loading token...
+                </div>
+
+                <div id="jwtVerifyResult" style="display: none; margin-bottom: 12px; padding: 10px 12px; border-radius: 8px; font-size: 12px; font-family: 'JetBrains Mono', monospace;"></div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1.6fr; gap: 12px;">
+                    <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px;">
+                        <div style="font-size: 11px; font-weight: 700; color: #e11d48; text-transform: uppercase; margin-bottom: 6px;">1. Header (Algorithm &amp; Type)</div>
+                        <pre id="jwtDecodedHeader" style="font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #334155; margin: 0; white-space: pre-wrap;"></pre>
+                    </div>
+                    <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px;">
+                        <div style="font-size: 11px; font-weight: 700; color: #7c3aed; text-transform: uppercase; margin-bottom: 6px;">2. Payload (Claims &amp; Expiry)</div>
+                        <pre id="jwtDecodedPayload" style="font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #334155; margin: 0; white-space: pre-wrap;"></pre>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Create / Generate New JWT Token Form -->
+            <div style="background: #f0f9ff; border: 1px solid #bae6fd; border-radius: 12px; padding: 16px;">
+                <h4 style="font-size: 14.5px; font-weight: 800; color: #0369a1; margin-bottom: 4px;">
+                    🔑 Create User &amp; Generate New JWT Token (<code>POST /auth/register</code>)
+                </h4>
+                <p style="font-size: 12px; color: #475569; margin-bottom: 14px;">
+                    Register a new account or mint a fresh token to test HMAC-SHA256 signing and role claims.
+                </p>
+
+                <form id="jwtGenerateForm" onsubmit="handleGenerateJwt(event)">
+                    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;">
+                        <div class="form-group" style="margin-bottom: 10px;">
+                            <label class="form-label">Username</label>
+                            <input type="text" id="jwtGenUsername" class="form-control" placeholder="e.g. dr_sharma" required>
+                        </div>
+                        <div class="form-group" style="margin-bottom: 10px;">
+                            <label class="form-label">Password</label>
+                            <input type="password" id="jwtGenPassword" class="form-control" value="Secure@2026!" required>
+                        </div>
+                        <div class="form-group" style="margin-bottom: 10px;">
+                            <label class="form-label">Role Claim</label>
+                            <select id="jwtGenRole" class="form-control">
+                                <option value="PATIENT">PATIENT</option>
+                                <option value="DOCTOR">DOCTOR</option>
+                                <option value="ADMIN">ADMIN</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr auto; gap: 12px; align-items: end;">
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label class="form-label">Full Name</label>
+                            <input type="text" id="jwtGenFullName" class="form-control" placeholder="Dr. Aarav Sharma" required>
+                        </div>
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label class="form-label">Email Address</label>
+                            <input type="email" id="jwtGenEmail" class="form-control" placeholder="aarav.sharma@medicare.com" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="height: 42px; white-space: nowrap;">
+                            🔑 Create &amp; Generate JWT
+                        </button>
+                    </div>
+                </form>
             </div>
         </div>
     </div>
@@ -2177,6 +2273,112 @@ Ready for inbound patient, doctor, and administrative traffic...
                     closeReceiptModal();
                     refreshAll();
                 }, 1200);
+            }
+        }
+
+        // JWT Token Studio Logic
+        function decodeJwtPart(b64Url) {
+            try {
+                let b64 = b64Url.replace(/-/g, '+').replace(/_/g, '/');
+                while (b64.length % 4) b64 += '=';
+                return JSON.parse(atob(b64));
+            } catch (e) {
+                return { error: "Unable to decode part" };
+            }
+        }
+
+        function renderJwtInspector() {
+            const rawEl = document.getElementById("jwtRawTokenDisplay");
+            const headerEl = document.getElementById("jwtDecodedHeader");
+            const payloadEl = document.getElementById("jwtDecodedPayload");
+            const labelEl = document.getElementById("jwtActiveUserLabel");
+            const verifyBox = document.getElementById("jwtVerifyResult");
+            if (!rawEl) return;
+
+            labelEl.innerText = `${currentUserName} (${currentRole})`;
+            verifyBox.style.display = "none";
+
+            if (!jwtToken) {
+                rawEl.innerText = "No active JWT token yet.";
+                headerEl.innerText = "{}";
+                payloadEl.innerText = "{}";
+                return;
+            }
+
+            const parts = jwtToken.split(".");
+            if (parts.length === 3) {
+                rawEl.innerHTML = `<span style="color:#fb7185;">${parts[0]}</span>.<span style="color:#c084fc;">${parts[1]}</span>.<span style="color:#38bdf8;">${parts[2]}</span>`;
+                headerEl.innerText = JSON.stringify(decodeJwtPart(parts[0]), null, 2);
+                const payload = decodeJwtPart(parts[1]);
+                if (payload.iat) payload.iat_readable = new Date(payload.iat * 1000).toLocaleString();
+                if (payload.exp) payload.exp_readable = new Date(payload.exp * 1000).toLocaleString();
+                payloadEl.innerText = JSON.stringify(payload, null, 2);
+            } else {
+                rawEl.innerText = jwtToken;
+            }
+        }
+
+        function openJwtModal() {
+            renderJwtInspector();
+            document.getElementById("jwtModalBackdrop").classList.add("open");
+        }
+
+        function closeJwtModal() {
+            document.getElementById("jwtModalBackdrop").classList.remove("open");
+        }
+
+        function copyJwtToken() {
+            if (!jwtToken) return;
+            navigator.clipboard.writeText(`Bearer ${jwtToken}`);
+            showToast("Copied 'Bearer <JWT>' to clipboard!", "success");
+        }
+
+        async function verifyJwtLive() {
+            const verifyBox = document.getElementById("jwtVerifyResult");
+            const res = await api("/auth/validate", "GET");
+            verifyBox.style.display = "block";
+            if (res.status === 200 && res.data.valid) {
+                verifyBox.style.background = "#ecfdf5";
+                verifyBox.style.border = "1px solid #6ee7b7";
+                verifyBox.style.color = "#065f46";
+                verifyBox.innerText = `✓ VALID HS256 SIGNATURE (/auth/validate -> 200 OK): ${JSON.stringify(res.data)}`;
+                termLog(`JWT verified via /auth/validate for ${res.data.username} (${res.data.role}).`, "AUTH");
+            } else {
+                verifyBox.style.background = "#fef2f2";
+                verifyBox.style.border = "1px solid #fca5a5";
+                verifyBox.style.color = "#991b1b";
+                verifyBox.innerText = `✗ INVALID TOKEN (${res.status}): ${JSON.stringify(res.data)}`;
+            }
+        }
+
+        async function handleGenerateJwt(e) {
+            e.preventDefault();
+            const username = document.getElementById("jwtGenUsername").value.trim();
+            const password = document.getElementById("jwtGenPassword").value;
+            const role = document.getElementById("jwtGenRole").value;
+            const fullName = document.getElementById("jwtGenFullName").value.trim();
+            const email = document.getElementById("jwtGenEmail").value.trim();
+
+            termLog(`Minting new JWT via POST /auth/register for ${username} (${role})...`, "AUTH");
+            let res = await api("/auth/register", "POST", { username, password, fullName, email, role });
+            if (res.status !== 201) {
+                res = await api("/auth/login", "POST", { username, password });
+            }
+
+            if (res.status === 200 || res.status === 201) {
+                jwtToken = res.data.token;
+                currentUserId = res.data.userId;
+                currentRole = res.data.role;
+                currentUserName = fullName || res.data.username;
+                updateUserDisplay(role === "ADMIN" ? "👑" : (role === "DOCTOR" ? "🩺" : "👤"), currentUserName, currentRole, `${currentRole} - Custom JWT Session`);
+                applyRoleDashboardFilters(currentRole);
+                renderJwtInspector();
+                showToast(`New HS256 JWT generated for ${username} (${currentRole})!`, "success");
+                termLog(`Issued JWT Token: ${jwtToken.substring(0, 32)}...`, "SUCCESS");
+                refreshAll();
+            } else {
+                showToast(`JWT Generation Failed: ${res.data.error || 'Auth error'}`, "error");
+                termLog(`JWT generation error: ${JSON.stringify(res.data)}`, "CONFLICT");
             }
         }
 
