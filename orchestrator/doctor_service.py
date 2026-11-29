@@ -37,6 +37,13 @@ def init_db():
         FOREIGN KEY (doctor_id) REFERENCES doctors(id)
     )
     """)
+    cursor.execute("""
+    DELETE FROM time_slots
+    WHERE doctor_id IN (
+        SELECT id FROM doctors WHERE name = 'Dr. James Wilson'
+    )
+    """)
+    cursor.execute("DELETE FROM doctors WHERE name = 'Dr. James Wilson'")
     cursor.execute("SELECT COUNT(*) FROM doctors")
     if cursor.fetchone()[0] == 0:
         cursor.executemany("""
@@ -45,7 +52,7 @@ def init_db():
         """, [
             ("Dr. Sarah Palmer", "Cardiology", "Cardiovascular Medicine", "FAC-001", "MediCare Central Hospital", "sarah.palmer@medicare.com", "+91-98765-01101", 1200.00),
             ("Dr. Gregory House", "General Medicine", "Diagnostic Medicine", "FAC-002", "MediCare Westside Clinic", "gregory.house@medicare.com", "+91-98765-01102", 1500.00),
-            ("Dr. James Wilson", "Oncology", "Cancer Care Institute", "FAC-003", "Downtown Health Pavilion", "james.wilson@medicare.com", "+91-98765-01103", 1800.00)
+            ("Dr. John Watson", "General Medicine", "Internal Medicine", "FAC-CENTRAL", "MediCare Central Hospital", "dr.watson@medicare.com", "+1-800-Watson-MD", 800.00)
         ])
         # Also seed availability slots for tomorrow
         import datetime
@@ -57,7 +64,7 @@ def init_db():
             (1, "FAC-001", "MediCare Central Hospital", tomorrow, "09:00", "09:30"),
             (1, "FAC-001", "MediCare Central Hospital", tomorrow, "10:00", "10:30"),
             (2, "FAC-002", "MediCare Westside Clinic", tomorrow, "11:00", "11:30"),
-            (3, "FAC-003", "Downtown Health Pavilion", tomorrow, "14:00", "14:30")
+            (3, "FAC-CENTRAL", "MediCare Central Hospital", tomorrow, "15:00", "15:30")
         ])
     conn.commit()
     conn.close()

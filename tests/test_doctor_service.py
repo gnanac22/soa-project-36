@@ -10,6 +10,39 @@ class TestDoctorServiceUnit(unittest.TestCase):
             os.remove(DB_FILE)
         init_db()
 
+    def test_seeded_james_wilson_is_removed(self):
+        conn = sqlite3.connect(DB_FILE)
+        cursor = conn.cursor()
+        cursor.execute("""
+        SELECT id
+        FROM doctors WHERE name = 'Dr. James Wilson'
+        """)
+        row = cursor.fetchone()
+        conn.close()
+
+        self.assertIsNone(row)
+
+    def test_seeded_doctors_include_john_watson(self):
+        conn = sqlite3.connect(DB_FILE)
+        cursor = conn.cursor()
+        cursor.execute("""
+        SELECT specialization, department, facility_id, facility_name, email, phone, consultation_fee
+        FROM doctors WHERE name = 'Dr. John Watson'
+        """)
+        row = cursor.fetchone()
+        conn.close()
+
+        self.assertIsNotNone(row)
+        self.assertEqual(row, (
+            "General Medicine",
+            "Internal Medicine",
+            "FAC-CENTRAL",
+            "MediCare Central Hospital",
+            "dr.watson@medicare.com",
+            "+1-800-Watson-MD",
+            800.0
+        ))
+
     def test_doctor_and_slot_lifecycle(self):
         conn = sqlite3.connect(DB_FILE)
         cursor = conn.cursor()
