@@ -70,7 +70,7 @@ def get_service_landing_html(service_name: str, port: int, description: str, end
         </div>
 
         <div class="footer">
-            MediCare Health Alliances Platform • Netflix Eureka Discovery Registered • PS036
+            MediCare Health Alliances Platform • Eureka Discovery Registered • PS036
         </div>
     </div>
 </body>

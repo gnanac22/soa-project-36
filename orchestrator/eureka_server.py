@@ -104,7 +104,7 @@ class EurekaHandler(BaseHTTPRequestHandler):
 </head>
 <body>
     <div class="header">
-        <h2>🌐 Spring Cloud Netflix Eureka Service Registry</h2>
+        <h2>🌐 Spring Cloud Eureka Service Registry</h2>
         <span>MediCare Health Alliances Platform</span>
     </div>
     <table>

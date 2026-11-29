@@ -12,7 +12,7 @@
 
     <artifactId>eureka-server</artifactId>
     <name>eureka-server</name>
-    <description>Netflix Eureka Service Discovery Server</description>
+    <description>Eureka Service Discovery Server</description>
 
     <dependencies>
         <dependency>

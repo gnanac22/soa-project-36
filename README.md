@@ -26,7 +26,7 @@ flowchart TD
     Client["Client / Web UI / Mobile App / Postman"] -->|HTTP / REST + Bearer JWT| Gateway["API Gateway (Port 8080)<br/>• Route Matching<br/>• JWT Validation Filter<br/>• Client Load Balancing"]
     
     subgraph Registry["Service Discovery"]
-        Eureka["Netflix Eureka Server (Port 8761)<br/>• Heartbeat Monitoring<br/>• Dynamic Registry"]
+        Eureka["Eureka Discovery Server (Port 8761)<br/>• Heartbeat Monitoring<br/>• Dynamic Registry"]
     end
 
     Gateway -.->|Heartbeat & App Query| Eureka
@@ -284,7 +284,7 @@ healthcare soa project/
 ├── postman_collection.json                     # Ready-to-import Postman collection
 ├── k8s/
 │   └── deployment.yaml                         # Kubernetes production manifests
-├── eureka-server/                              # Port 8761: Netflix Eureka Discovery
+├── eureka-server/                              # Port 8761: Eureka Discovery
 │   ├── pom.xml
 │   ├── Dockerfile
 │   └── src/...
